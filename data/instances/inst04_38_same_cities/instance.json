@@ -1,0 +1,234 @@
+{
+ "id": 4,
+ "name": "inst04_38_same_cities",
+ "stores": 38,
+ "scope": "same_cities",
+ "state": null,
+ "distance": "road distance computed with OSRM on OpenStreetMap data",
+ "distance_unit": "km",
+ "no_road_value": 99999,
+ "total_supply": 4500,
+ "total_demand": 4500,
+ "rental_stores": [
+  {
+   "id": "L001",
+   "municipality": 12042,
+   "supply": 45
+  },
+  {
+   "id": "L002",
+   "municipality": 12057,
+   "supply": 45
+  },
+  {
+   "id": "L003",
+   "municipality": 12116,
+   "supply": 45
+  },
+  {
+   "id": "L004",
+   "municipality": 12128,
+   "supply": 45
+  },
+  {
+   "id": "L005",
+   "municipality": 12128,
+   "supply": 45
+  },
+  {
+   "id": "L006",
+   "municipality": 12131,
+   "supply": 45
+  },
+  {
+   "id": "L007",
+   "municipality": 12174,
+   "supply": 45
+  },
+  {
+   "id": "L008",
+   "municipality": 12202,
+   "supply": 360
+  },
+  {
+   "id": "L009",
+   "municipality": 12202,
+   "supply": 540
+  },
+  {
+   "id": "L010",
+   "municipality": 12202,
+   "supply": 360
+  },
+  {
+   "id": "L011",
+   "municipality": 12222,
+   "supply": 225
+  },
+  {
+   "id": "L012",
+   "municipality": 12222,
+   "supply": 225
+  },
+  {
+   "id": "L013",
+   "municipality": 12591,
+   "supply": 540
+  },
+  {
+   "id": "L014",
+   "municipality": 12619,
+   "supply": 225
+  },
+  {
+   "id": "L015",
+   "municipality": 12746,
+   "supply": 90
+  },
+  {
+   "id": "L016",
+   "municipality": 12947,
+   "supply": 270
+  },
+  {
+   "id": "L017",
+   "municipality": 13065,
+   "supply": 90
+  },
+  {
+   "id": "L018",
+   "municipality": 13145,
+   "supply": 45
+  },
+  {
+   "id": "L019",
+   "municipality": 13419,
+   "supply": 90
+  },
+  {
+   "id": "L020",
+   "municipality": 13533,
+   "supply": 45
+  },
+  {
+   "id": "L021",
+   "municipality": 13596,
+   "supply": 45
+  },
+  {
+   "id": "L022",
+   "municipality": 13650,
+   "supply": 90
+  },
+  {
+   "id": "L023",
+   "municipality": 13689,
+   "supply": 45
+  },
+  {
+   "id": "L024",
+   "municipality": 13685,
+   "supply": 45
+  },
+  {
+   "id": "L025",
+   "municipality": 13714,
+   "supply": 45
+  },
+  {
+   "id": "L026",
+   "municipality": 13760,
+   "supply": 90
+  },
+  {
+   "id": "L027",
+   "municipality": 13950,
+   "supply": 45
+  },
+  {
+   "id": "L028",
+   "municipality": 14442,
+   "supply": 225
+  },
+  {
+   "id": "L029",
+   "municipality": 14443,
+   "supply": 450
+  }
+ ],
+ "resale_stores": [
+  {
+   "id": "R001",
+   "municipality": 12202,
+   "demand": 1350
+  },
+  {
+   "id": "R002",
+   "municipality": 12222,
+   "demand": 900
+  },
+  {
+   "id": "R003",
+   "municipality": 12619,
+   "demand": 450
+  },
+  {
+   "id": "R004",
+   "municipality": 12746,
+   "demand": 225
+  },
+  {
+   "id": "R005",
+   "municipality": 13065,
+   "demand": 90
+  },
+  {
+   "id": "R006",
+   "municipality": 13296,
+   "demand": 450
+  },
+  {
+   "id": "R007",
+   "municipality": 13533,
+   "demand": 45
+  },
+  {
+   "id": "R008",
+   "municipality": 14442,
+   "demand": 90
+  },
+  {
+   "id": "R009",
+   "municipality": 14443,
+   "demand": 900
+  }
+ ],
+ "candidates": [
+  12042,
+  12057,
+  12116,
+  12128,
+  12131,
+  12174,
+  12202,
+  12222,
+  12591,
+  12619,
+  12746,
+  12947,
+  13065,
+  13145,
+  13296,
+  13419,
+  13533,
+  13596,
+  13650,
+  13685,
+  13689,
+  13714,
+  13760,
+  13950,
+  14442,
+  14443
+ ]
+}

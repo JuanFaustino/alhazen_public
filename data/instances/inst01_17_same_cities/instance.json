@@ -1,0 +1,114 @@
+{
+ "id": 1,
+ "name": "inst01_17_same_cities",
+ "stores": 17,
+ "scope": "same_cities",
+ "state": null,
+ "distance": "road distance computed with OSRM on OpenStreetMap data",
+ "distance_unit": "km",
+ "no_road_value": 99999,
+ "total_supply": 420,
+ "total_demand": 420,
+ "rental_stores": [
+  {
+   "id": "L001",
+   "municipality": 12202,
+   "supply": 50
+  },
+  {
+   "id": "L002",
+   "municipality": 12202,
+   "supply": 10
+  },
+  {
+   "id": "L003",
+   "municipality": 12202,
+   "supply": 40
+  },
+  {
+   "id": "L004",
+   "municipality": 12222,
+   "supply": 40
+  },
+  {
+   "id": "L005",
+   "municipality": 12591,
+   "supply": 200
+  },
+  {
+   "id": "L006",
+   "municipality": 12619,
+   "supply": 20
+  },
+  {
+   "id": "L007",
+   "municipality": 13145,
+   "supply": 10
+  },
+  {
+   "id": "L008",
+   "municipality": 13596,
+   "supply": 10
+  },
+  {
+   "id": "L009",
+   "municipality": 13650,
+   "supply": 10
+  },
+  {
+   "id": "L010",
+   "municipality": 12746,
+   "supply": 10
+  },
+  {
+   "id": "L011",
+   "municipality": 13419,
+   "supply": 10
+  },
+  {
+   "id": "L012",
+   "municipality": 13760,
+   "supply": 10
+  }
+ ],
+ "resale_stores": [
+  {
+   "id": "R001",
+   "municipality": 12202,
+   "demand": 200
+  },
+  {
+   "id": "R002",
+   "municipality": 12746,
+   "demand": 80
+  },
+  {
+   "id": "R003",
+   "municipality": 12222,
+   "demand": 60
+  },
+  {
+   "id": "R004",
+   "municipality": 12619,
+   "demand": 30
+  },
+  {
+   "id": "R005",
+   "municipality": 13065,
+   "demand": 50
+  }
+ ],
+ "candidates": [
+  12202,
+  12222,
+  12591,
+  12619,
+  12746,
+  13065,
+  13145,
+  13419,
+  13596,
+  13650,
+  13760
+ ]
+}
