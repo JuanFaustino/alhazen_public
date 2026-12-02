@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alhazen"
+version = "1.0.0"
+description = "Bi-objective location of inspection facilities for car rental fleet renewal"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Juan de Souza Faustino" }]
+dependencies = ["numpy", "pymoo==0.6.1.6", "scipy==1.17.1"]
+
+[project.optional-dependencies]
+exact = ["gurobipy", "pyomo"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

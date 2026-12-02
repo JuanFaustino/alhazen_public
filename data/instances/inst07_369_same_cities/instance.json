@@ -1,0 +1,2080 @@
+{
+ "id": 7,
+ "name": "inst07_369_same_cities",
+ "stores": 369,
+ "scope": "same_cities",
+ "state": null,
+ "distance": "road distance computed with OSRM on OpenStreetMap data",
+ "distance_unit": "km",
+ "no_road_value": 99999,
+ "total_supply": 34620,
+ "total_demand": 34620,
+ "rental_stores": [
+  {
+   "id": "L001",
+   "municipality": 159,
+   "supply": 5
+  },
+  {
+   "id": "L002",
+   "municipality": 159,
+   "supply": 1
+  },
+  {
+   "id": "L003",
+   "municipality": 7,
+   "supply": 1
+  },
+  {
+   "id": "L004",
+   "municipality": 10,
+   "supply": 5
+  },
+  {
+   "id": "L005",
+   "municipality": 10,
+   "supply": 1
+  },
+  {
+   "id": "L006",
+   "municipality": 599,
+   "supply": 15
+  },
+  {
+   "id": "L007",
+   "municipality": 599,
+   "supply": 2
+  },
+  {
+   "id": "L008",
+   "municipality": 599,
+   "supply": 5
+  },
+  {
+   "id": "L009",
+   "municipality": 599,
+   "supply": 5
+  },
+  {
+   "id": "L010",
+   "municipality": 599,
+   "supply": 2
+  },
+  {
+   "id": "L011",
+   "municipality": 42,
+   "supply": 2
+  },
+  {
+   "id": "L012",
+   "municipality": 42,
+   "supply": 2
+  },
+  {
+   "id": "L013",
+   "municipality": 54,
+   "supply": 15
+  },
+  {
+   "id": "L014",
+   "municipality": 54,
+   "supply": 5
+  },
+  {
+   "id": "L015",
+   "municipality": 77,
+   "supply": 1
+  },
+  {
+   "id": "L016",
+   "municipality": 77,
+   "supply": 1
+  },
+  {
+   "id": "L017",
+   "municipality": 1079,
+   "supply": 10
+  },
+  {
+   "id": "L018",
+   "municipality": 1079,
+   "supply": 5
+  },
+  {
+   "id": "L019",
+   "municipality": 1151,
+   "supply": 15
+  },
+  {
+   "id": "L020",
+   "municipality": 1391,
+   "supply": 1
+  },
+  {
+   "id": "L021",
+   "municipality": 927,
+   "supply": 5
+  },
+  {
+   "id": "L022",
+   "municipality": 927,
+   "supply": 1
+  },
+  {
+   "id": "L023",
+   "municipality": 1437,
+   "supply": 1
+  },
+  {
+   "id": "L024",
+   "municipality": 1593,
+   "supply": 1
+  },
+  {
+   "id": "L025",
+   "municipality": 1711,
+   "supply": 5
+  },
+  {
+   "id": "L026",
+   "municipality": 1923,
+   "supply": 5
+  },
+  {
+   "id": "L027",
+   "municipality": 1923,
+   "supply": 5
+  },
+  {
+   "id": "L028",
+   "municipality": 1923,
+   "supply": 2
+  },
+  {
+   "id": "L029",
+   "municipality": 2009,
+   "supply": 1
+  },
+  {
+   "id": "L030",
+   "municipality": 2009,
+   "supply": 1
+  },
+  {
+   "id": "L031",
+   "municipality": 2128,
+   "supply": 1
+  },
+  {
+   "id": "L032",
+   "municipality": 2304,
+   "supply": 15
+  },
+  {
+   "id": "L033",
+   "municipality": 2304,
+   "supply": 5
+  },
+  {
+   "id": "L034",
+   "municipality": 2621,
+   "supply": 1
+  },
+  {
+   "id": "L035",
+   "municipality": 3221,
+   "supply": 15
+  },
+  {
+   "id": "L036",
+   "municipality": 3221,
+   "supply": 5
+  },
+  {
+   "id": "L037",
+   "municipality": 3221,
+   "supply": 5
+  },
+  {
+   "id": "L038",
+   "municipality": 3914,
+   "supply": 10
+  },
+  {
+   "id": "L039",
+   "municipality": 3914,
+   "supply": 10
+  },
+  {
+   "id": "L040",
+   "municipality": 3914,
+   "supply": 5
+  },
+  {
+   "id": "L041",
+   "municipality": 4558,
+   "supply": 5
+  },
+  {
+   "id": "L042",
+   "municipality": 4558,
+   "supply": 5
+  },
+  {
+   "id": "L043",
+   "municipality": 4586,
+   "supply": 1
+  },
+  {
+   "id": "L044",
+   "municipality": 4761,
+   "supply": 20
+  },
+  {
+   "id": "L045",
+   "municipality": 4761,
+   "supply": 10
+  },
+  {
+   "id": "L046",
+   "municipality": 4761,
+   "supply": 8
+  },
+  {
+   "id": "L047",
+   "municipality": 4761,
+   "supply": 6
+  },
+  {
+   "id": "L048",
+   "municipality": 5093,
+   "supply": 2
+  },
+  {
+   "id": "L049",
+   "municipality": 5172,
+   "supply": 2
+  },
+  {
+   "id": "L050",
+   "municipality": 5199,
+   "supply": 260
+  },
+  {
+   "id": "L051",
+   "municipality": 5199,
+   "supply": 140
+  },
+  {
+   "id": "L052",
+   "municipality": 5199,
+   "supply": 30
+  },
+  {
+   "id": "L053",
+   "municipality": 5307,
+   "supply": 1
+  },
+  {
+   "id": "L054",
+   "municipality": 5443,
+   "supply": 1
+  },
+  {
+   "id": "L055",
+   "municipality": 5445,
+   "supply": 5
+  },
+  {
+   "id": "L056",
+   "municipality": 5445,
+   "supply": 1
+  },
+  {
+   "id": "L057",
+   "municipality": 5866,
+   "supply": 1
+  },
+  {
+   "id": "L058",
+   "municipality": 6431,
+   "supply": 1
+  },
+  {
+   "id": "L059",
+   "municipality": 6675,
+   "supply": 1
+  },
+  {
+   "id": "L060",
+   "municipality": 6729,
+   "supply": 15
+  },
+  {
+   "id": "L061",
+   "municipality": 7402,
+   "supply": 1
+  },
+  {
+   "id": "L062",
+   "municipality": 7523,
+   "supply": 50
+  },
+  {
+   "id": "L063",
+   "municipality": 7597,
+   "supply": 1
+  },
+  {
+   "id": "L064",
+   "municipality": 7905,
+   "supply": 1
+  },
+  {
+   "id": "L065",
+   "municipality": 7905,
+   "supply": 5
+  },
+  {
+   "id": "L066",
+   "municipality": 7942,
+   "supply": 450
+  },
+  {
+   "id": "L067",
+   "municipality": 7942,
+   "supply": 1800
+  },
+  {
+   "id": "L068",
+   "municipality": 7942,
+   "supply": 600
+  },
+  {
+   "id": "L069",
+   "municipality": 7942,
+   "supply": 100
+  },
+  {
+   "id": "L070",
+   "municipality": 8084,
+   "supply": 1
+  },
+  {
+   "id": "L071",
+   "municipality": 8258,
+   "supply": 1
+  },
+  {
+   "id": "L072",
+   "municipality": 8509,
+   "supply": 80
+  },
+  {
+   "id": "L073",
+   "municipality": 8676,
+   "supply": 1
+  },
+  {
+   "id": "L074",
+   "municipality": 8803,
+   "supply": 250
+  },
+  {
+   "id": "L075",
+   "municipality": 8803,
+   "supply": 150
+  },
+  {
+   "id": "L076",
+   "municipality": 8803,
+   "supply": 40
+  },
+  {
+   "id": "L077",
+   "municipality": 9282,
+   "supply": 25
+  },
+  {
+   "id": "L078",
+   "municipality": 9477,
+   "supply": 80
+  },
+  {
+   "id": "L079",
+   "municipality": 9477,
+   "supply": 15
+  },
+  {
+   "id": "L080",
+   "municipality": 9609,
+   "supply": 15
+  },
+  {
+   "id": "L081",
+   "municipality": 9640,
+   "supply": 15
+  },
+  {
+   "id": "L082",
+   "municipality": 9668,
+   "supply": 60
+  },
+  {
+   "id": "L083",
+   "municipality": 10101,
+   "supply": 150
+  },
+  {
+   "id": "L084",
+   "municipality": 10120,
+   "supply": 150
+  },
+  {
+   "id": "L085",
+   "municipality": 10191,
+   "supply": 15
+  },
+  {
+   "id": "L086",
+   "municipality": 10314,
+   "supply": 600
+  },
+  {
+   "id": "L087",
+   "municipality": 10409,
+   "supply": 15
+  },
+  {
+   "id": "L088",
+   "municipality": 10432,
+   "supply": 15
+  },
+  {
+   "id": "L089",
+   "municipality": 10620,
+   "supply": 15
+  },
+  {
+   "id": "L090",
+   "municipality": 10665,
+   "supply": 15
+  },
+  {
+   "id": "L091",
+   "municipality": 10771,
+   "supply": 20
+  },
+  {
+   "id": "L092",
+   "municipality": 10793,
+   "supply": 10
+  },
+  {
+   "id": "L093",
+   "municipality": 11240,
+   "supply": 650
+  },
+  {
+   "id": "L094",
+   "municipality": 11433,
+   "supply": 2200
+  },
+  {
+   "id": "L095",
+   "municipality": 11433,
+   "supply": 1600
+  },
+  {
+   "id": "L096",
+   "municipality": 11932,
+   "supply": 800
+  },
+  {
+   "id": "L097",
+   "municipality": 12042,
+   "supply": 45
+  },
+  {
+   "id": "L098",
+   "municipality": 12057,
+   "supply": 45
+  },
+  {
+   "id": "L099",
+   "municipality": 12116,
+   "supply": 45
+  },
+  {
+   "id": "L100",
+   "municipality": 12128,
+   "supply": 45
+  },
+  {
+   "id": "L101",
+   "municipality": 12128,
+   "supply": 45
+  },
+  {
+   "id": "L102",
+   "municipality": 12131,
+   "supply": 45
+  },
+  {
+   "id": "L103",
+   "municipality": 12174,
+   "supply": 45
+  },
+  {
+   "id": "L104",
+   "municipality": 12202,
+   "supply": 360
+  },
+  {
+   "id": "L105",
+   "municipality": 12202,
+   "supply": 540
+  },
+  {
+   "id": "L106",
+   "municipality": 12202,
+   "supply": 360
+  },
+  {
+   "id": "L107",
+   "municipality": 12222,
+   "supply": 225
+  },
+  {
+   "id": "L108",
+   "municipality": 12222,
+   "supply": 225
+  },
+  {
+   "id": "L109",
+   "municipality": 12591,
+   "supply": 540
+  },
+  {
+   "id": "L110",
+   "municipality": 12619,
+   "supply": 225
+  },
+  {
+   "id": "L111",
+   "municipality": 12746,
+   "supply": 90
+  },
+  {
+   "id": "L112",
+   "municipality": 12947,
+   "supply": 270
+  },
+  {
+   "id": "L113",
+   "municipality": 13065,
+   "supply": 90
+  },
+  {
+   "id": "L114",
+   "municipality": 13145,
+   "supply": 45
+  },
+  {
+   "id": "L115",
+   "municipality": 13419,
+   "supply": 90
+  },
+  {
+   "id": "L116",
+   "municipality": 13533,
+   "supply": 45
+  },
+  {
+   "id": "L117",
+   "municipality": 13596,
+   "supply": 45
+  },
+  {
+   "id": "L118",
+   "municipality": 13650,
+   "supply": 90
+  },
+  {
+   "id": "L119",
+   "municipality": 13689,
+   "supply": 45
+  },
+  {
+   "id": "L120",
+   "municipality": 13685,
+   "supply": 45
+  },
+  {
+   "id": "L121",
+   "municipality": 13714,
+   "supply": 45
+  },
+  {
+   "id": "L122",
+   "municipality": 13760,
+   "supply": 90
+  },
+  {
+   "id": "L123",
+   "municipality": 13950,
+   "supply": 45
+  },
+  {
+   "id": "L124",
+   "municipality": 14442,
+   "supply": 225
+  },
+  {
+   "id": "L125",
+   "municipality": 14443,
+   "supply": 450
+  },
+  {
+   "id": "L126",
+   "municipality": 14607,
+   "supply": 10
+  },
+  {
+   "id": "L127",
+   "municipality": 14629,
+   "supply": 10
+  },
+  {
+   "id": "L128",
+   "municipality": 14683,
+   "supply": 15
+  },
+  {
+   "id": "L129",
+   "municipality": 14739,
+   "supply": 15
+  },
+  {
+   "id": "L130",
+   "municipality": 14847,
+   "supply": 15
+  },
+  {
+   "id": "L131",
+   "municipality": 14862,
+   "supply": 15
+  },
+  {
+   "id": "L132",
+   "municipality": 14862,
+   "supply": 15
+  },
+  {
+   "id": "L133",
+   "municipality": 14893,
+   "supply": 250
+  },
+  {
+   "id": "L134",
+   "municipality": 14898,
+   "supply": 800
+  },
+  {
+   "id": "L135",
+   "municipality": 14898,
+   "supply": 140
+  },
+  {
+   "id": "L136",
+   "municipality": 14900,
+   "supply": 450
+  },
+  {
+   "id": "L137",
+   "municipality": 14944,
+   "supply": 500
+  },
+  {
+   "id": "L138",
+   "municipality": 14962,
+   "supply": 200
+  },
+  {
+   "id": "L139",
+   "municipality": 15066,
+   "supply": 250
+  },
+  {
+   "id": "L140",
+   "municipality": 15196,
+   "supply": 2800
+  },
+  {
+   "id": "L141",
+   "municipality": 15196,
+   "supply": 2400
+  },
+  {
+   "id": "L142",
+   "municipality": 15370,
+   "supply": 180
+  },
+  {
+   "id": "L143",
+   "municipality": 15374,
+   "supply": 90
+  },
+  {
+   "id": "L144",
+   "municipality": 15410,
+   "supply": 90
+  },
+  {
+   "id": "L145",
+   "municipality": 15410,
+   "supply": 90
+  },
+  {
+   "id": "L146",
+   "municipality": 15450,
+   "supply": 180
+  },
+  {
+   "id": "L147",
+   "municipality": 15455,
+   "supply": 90
+  },
+  {
+   "id": "L148",
+   "municipality": 15476,
+   "supply": 90
+  },
+  {
+   "id": "L149",
+   "municipality": 15481,
+   "supply": 180
+  },
+  {
+   "id": "L150",
+   "municipality": 15499,
+   "supply": 90
+  },
+  {
+   "id": "L151",
+   "municipality": 15545,
+   "supply": 450
+  },
+  {
+   "id": "L152",
+   "municipality": 15552,
+   "supply": 270
+  },
+  {
+   "id": "L153",
+   "municipality": 15552,
+   "supply": 180
+  },
+  {
+   "id": "L154",
+   "municipality": 15561,
+   "supply": 90
+  },
+  {
+   "id": "L155",
+   "municipality": 15710,
+   "supply": 900
+  },
+  {
+   "id": "L156",
+   "municipality": 15977,
+   "supply": 2700
+  },
+  {
+   "id": "L157",
+   "municipality": 16464,
+   "supply": 180
+  },
+  {
+   "id": "L158",
+   "municipality": 16911,
+   "supply": 180
+  },
+  {
+   "id": "L159",
+   "municipality": 16962,
+   "supply": 540
+  },
+  {
+   "id": "L160",
+   "municipality": 17173,
+   "supply": 180
+  },
+  {
+   "id": "L161",
+   "municipality": 17200,
+   "supply": 2250
+  },
+  {
+   "id": "L162",
+   "municipality": 17637,
+   "supply": 10
+  },
+  {
+   "id": "L163",
+   "municipality": 17637,
+   "supply": 10
+  },
+  {
+   "id": "L164",
+   "municipality": 17703,
+   "supply": 40
+  },
+  {
+   "id": "L165",
+   "municipality": 17703,
+   "supply": 45
+  },
+  {
+   "id": "L166",
+   "municipality": 17703,
+   "supply": 15
+  },
+  {
+   "id": "L167",
+   "municipality": 17703,
+   "supply": 10
+  },
+  {
+   "id": "L168",
+   "municipality": 17756,
+   "supply": 20
+  },
+  {
+   "id": "L169",
+   "municipality": 17756,
+   "supply": 25
+  },
+  {
+   "id": "L170",
+   "municipality": 17760,
+   "supply": 10
+  },
+  {
+   "id": "L171",
+   "municipality": 17796,
+   "supply": 10
+  },
+  {
+   "id": "L172",
+   "municipality": 17796,
+   "supply": 10
+  },
+  {
+   "id": "L173",
+   "municipality": 17935,
+   "supply": 20
+  },
+  {
+   "id": "L174",
+   "municipality": 17935,
+   "supply": 25
+  },
+  {
+   "id": "L175",
+   "municipality": 18000,
+   "supply": 15
+  },
+  {
+   "id": "L176",
+   "municipality": 18000,
+   "supply": 5
+  },
+  {
+   "id": "L177",
+   "municipality": 18122,
+   "supply": 5
+  },
+  {
+   "id": "L178",
+   "municipality": 18168,
+   "supply": 5
+  },
+  {
+   "id": "L179",
+   "municipality": 18344,
+   "supply": 5
+  },
+  {
+   "id": "L180",
+   "municipality": 18535,
+   "supply": 5
+  },
+  {
+   "id": "L181",
+   "municipality": 18548,
+   "supply": 15
+  },
+  {
+   "id": "L182",
+   "municipality": 18570,
+   "supply": 25
+  },
+  {
+   "id": "L183",
+   "municipality": 18587,
+   "supply": 2
+  },
+  {
+   "id": "L184",
+   "municipality": 18588,
+   "supply": 2
+  },
+  {
+   "id": "L185",
+   "municipality": 18625,
+   "supply": 2
+  },
+  {
+   "id": "L186",
+   "municipality": 18641,
+   "supply": 15
+  },
+  {
+   "id": "L187",
+   "municipality": 18641,
+   "supply": 5
+  },
+  {
+   "id": "L188",
+   "municipality": 18648,
+   "supply": 5
+  },
+  {
+   "id": "L189",
+   "municipality": 18661,
+   "supply": 5
+  },
+  {
+   "id": "L190",
+   "municipality": 18688,
+   "supply": 340
+  },
+  {
+   "id": "L191",
+   "municipality": 18688,
+   "supply": 10
+  },
+  {
+   "id": "L192",
+   "municipality": 18688,
+   "supply": 40
+  },
+  {
+   "id": "L193",
+   "municipality": 18688,
+   "supply": 15
+  },
+  {
+   "id": "L194",
+   "municipality": 18688,
+   "supply": 15
+  },
+  {
+   "id": "L195",
+   "municipality": 18774,
+   "supply": 5
+  },
+  {
+   "id": "L196",
+   "municipality": 18774,
+   "supply": 5
+  },
+  {
+   "id": "L197",
+   "municipality": 18785,
+   "supply": 5
+  },
+  {
+   "id": "L198",
+   "municipality": 18797,
+   "supply": 45
+  },
+  {
+   "id": "L199",
+   "municipality": 18867,
+   "supply": 80
+  },
+  {
+   "id": "L200",
+   "municipality": 19157,
+   "supply": 10
+  },
+  {
+   "id": "L201",
+   "municipality": 19426,
+   "supply": 10
+  },
+  {
+   "id": "L202",
+   "municipality": 19969,
+   "supply": 15
+  },
+  {
+   "id": "L203",
+   "municipality": 19985,
+   "supply": 18
+  },
+  {
+   "id": "L204",
+   "municipality": 20023,
+   "supply": 450
+  },
+  {
+   "id": "L205",
+   "municipality": 20149,
+   "supply": 5
+  },
+  {
+   "id": "L206",
+   "municipality": 20186,
+   "supply": 2
+  },
+  {
+   "id": "L207",
+   "municipality": 20512,
+   "supply": 2
+  },
+  {
+   "id": "L208",
+   "municipality": 20640,
+   "supply": 20
+  },
+  {
+   "id": "L209",
+   "municipality": 20640,
+   "supply": 15
+  },
+  {
+   "id": "L210",
+   "municipality": 20653,
+   "supply": 25
+  },
+  {
+   "id": "L211",
+   "municipality": 20653,
+   "supply": 10
+  },
+  {
+   "id": "L212",
+   "municipality": 20653,
+   "supply": 15
+  },
+  {
+   "id": "L213",
+   "municipality": 20672,
+   "supply": 5
+  },
+  {
+   "id": "L214",
+   "municipality": 20672,
+   "supply": 5
+  },
+  {
+   "id": "L215",
+   "municipality": 20811,
+   "supply": 1
+  },
+  {
+   "id": "L216",
+   "municipality": 20820,
+   "supply": 1
+  },
+  {
+   "id": "L217",
+   "municipality": 20826,
+   "supply": 1
+  },
+  {
+   "id": "L218",
+   "municipality": 20826,
+   "supply": 5
+  },
+  {
+   "id": "L219",
+   "municipality": 20870,
+   "supply": 5
+  },
+  {
+   "id": "L220",
+   "municipality": 20882,
+   "supply": 5
+  },
+  {
+   "id": "L221",
+   "municipality": 20933,
+   "supply": 5
+  },
+  {
+   "id": "L222",
+   "municipality": 20940,
+   "supply": 1
+  },
+  {
+   "id": "L223",
+   "municipality": 21006,
+   "supply": 15
+  },
+  {
+   "id": "L224",
+   "municipality": 21256,
+   "supply": 5
+  },
+  {
+   "id": "L225",
+   "municipality": 21292,
+   "supply": 2
+  },
+  {
+   "id": "L226",
+   "municipality": 21295,
+   "supply": 5
+  },
+  {
+   "id": "L227",
+   "municipality": 21339,
+   "supply": 5
+  },
+  {
+   "id": "L228",
+   "municipality": 21382,
+   "supply": 5
+  },
+  {
+   "id": "L229",
+   "municipality": 21392,
+   "supply": 5
+  },
+  {
+   "id": "L230",
+   "municipality": 21443,
+   "supply": 20
+  },
+  {
+   "id": "L231",
+   "municipality": 21443,
+   "supply": 15
+  },
+  {
+   "id": "L232",
+   "municipality": 21461,
+   "supply": 5
+  },
+  {
+   "id": "L233",
+   "municipality": 21516,
+   "supply": 5
+  },
+  {
+   "id": "L234",
+   "municipality": 21528,
+   "supply": 5
+  },
+  {
+   "id": "L235",
+   "municipality": 21532,
+   "supply": 25
+  },
+  {
+   "id": "L236",
+   "municipality": 21532,
+   "supply": 20
+  },
+  {
+   "id": "L237",
+   "municipality": 21532,
+   "supply": 15
+  },
+  {
+   "id": "L238",
+   "municipality": 21532,
+   "supply": 10
+  },
+  {
+   "id": "L239",
+   "municipality": 21532,
+   "supply": 10
+  },
+  {
+   "id": "L240",
+   "municipality": 21573,
+   "supply": 2
+  },
+  {
+   "id": "L241",
+   "municipality": 21576,
+   "supply": 2
+  },
+  {
+   "id": "L242",
+   "municipality": 21598,
+   "supply": 2
+  },
+  {
+   "id": "L243",
+   "municipality": 21611,
+   "supply": 2
+  },
+  {
+   "id": "L244",
+   "municipality": 21629,
+   "supply": 2
+  },
+  {
+   "id": "L245",
+   "municipality": 21649,
+   "supply": 2
+  },
+  {
+   "id": "L246",
+   "municipality": 21663,
+   "supply": 5
+  },
+  {
+   "id": "L247",
+   "municipality": 21760,
+   "supply": 5
+  },
+  {
+   "id": "L248",
+   "municipality": 21856,
+   "supply": 450
+  },
+  {
+   "id": "L249",
+   "municipality": 21856,
+   "supply": 150
+  },
+  {
+   "id": "L250",
+   "municipality": 21856,
+   "supply": 10
+  },
+  {
+   "id": "L251",
+   "municipality": 21856,
+   "supply": 15
+  },
+  {
+   "id": "L252",
+   "municipality": 21856,
+   "supply": 15
+  },
+  {
+   "id": "L253",
+   "municipality": 21856,
+   "supply": 20
+  },
+  {
+   "id": "L254",
+   "municipality": 21856,
+   "supply": 35
+  },
+  {
+   "id": "L255",
+   "municipality": 21856,
+   "supply": 80
+  }
+ ],
+ "resale_stores": [
+  {
+   "id": "R001",
+   "municipality": 42,
+   "demand": 25
+  },
+  {
+   "id": "R002",
+   "municipality": 54,
+   "demand": 160
+  },
+  {
+   "id": "R003",
+   "municipality": 599,
+   "demand": 25
+  },
+  {
+   "id": "R004",
+   "municipality": 927,
+   "demand": 120
+  },
+  {
+   "id": "R005",
+   "municipality": 1096,
+   "demand": 15
+  },
+  {
+   "id": "R006",
+   "municipality": 1151,
+   "demand": 120
+  },
+  {
+   "id": "R007",
+   "municipality": 1437,
+   "demand": 20
+  },
+  {
+   "id": "R008",
+   "municipality": 1711,
+   "demand": 80
+  },
+  {
+   "id": "R009",
+   "municipality": 1923,
+   "demand": 25
+  },
+  {
+   "id": "R010",
+   "municipality": 2304,
+   "demand": 200
+  },
+  {
+   "id": "R011",
+   "municipality": 3221,
+   "demand": 20
+  },
+  {
+   "id": "R012",
+   "municipality": 3914,
+   "demand": 200
+  },
+  {
+   "id": "R013",
+   "municipality": 4761,
+   "demand": 150
+  },
+  {
+   "id": "R014",
+   "municipality": 5199,
+   "demand": 1200
+  },
+  {
+   "id": "R015",
+   "municipality": 5445,
+   "demand": 20
+  },
+  {
+   "id": "R016",
+   "municipality": 5866,
+   "demand": 10
+  },
+  {
+   "id": "R017",
+   "municipality": 6290,
+   "demand": 10
+  },
+  {
+   "id": "R018",
+   "municipality": 6312,
+   "demand": 80
+  },
+  {
+   "id": "R019",
+   "municipality": 6729,
+   "demand": 120
+  },
+  {
+   "id": "R020",
+   "municipality": 6840,
+   "demand": 80
+  },
+  {
+   "id": "R021",
+   "municipality": 7402,
+   "demand": 20
+  },
+  {
+   "id": "R022",
+   "municipality": 7635,
+   "demand": 25
+  },
+  {
+   "id": "R023",
+   "municipality": 7905,
+   "demand": 80
+  },
+  {
+   "id": "R024",
+   "municipality": 7942,
+   "demand": 400
+  },
+  {
+   "id": "R025",
+   "municipality": 8509,
+   "demand": 80
+  },
+  {
+   "id": "R026",
+   "municipality": 9477,
+   "demand": 50
+  },
+  {
+   "id": "R027",
+   "municipality": 10120,
+   "demand": 200
+  },
+  {
+   "id": "R028",
+   "municipality": 10432,
+   "demand": 50
+  },
+  {
+   "id": "R029",
+   "municipality": 10771,
+   "demand": 100
+  },
+  {
+   "id": "R030",
+   "municipality": 11433,
+   "demand": 1600
+  },
+  {
+   "id": "R031",
+   "municipality": 11932,
+   "demand": 800
+  },
+  {
+   "id": "R032",
+   "municipality": 12202,
+   "demand": 1350
+  },
+  {
+   "id": "R033",
+   "municipality": 12222,
+   "demand": 900
+  },
+  {
+   "id": "R034",
+   "municipality": 12619,
+   "demand": 450
+  },
+  {
+   "id": "R035",
+   "municipality": 12746,
+   "demand": 225
+  },
+  {
+   "id": "R036",
+   "municipality": 13065,
+   "demand": 90
+  },
+  {
+   "id": "R037",
+   "municipality": 13296,
+   "demand": 450
+  },
+  {
+   "id": "R038",
+   "municipality": 13533,
+   "demand": 45
+  },
+  {
+   "id": "R039",
+   "municipality": 14442,
+   "demand": 90
+  },
+  {
+   "id": "R040",
+   "municipality": 14443,
+   "demand": 900
+  },
+  {
+   "id": "R041",
+   "municipality": 14739,
+   "demand": 20
+  },
+  {
+   "id": "R042",
+   "municipality": 14862,
+   "demand": 40
+  },
+  {
+   "id": "R043",
+   "municipality": 14893,
+   "demand": 550
+  },
+  {
+   "id": "R044",
+   "municipality": 14898,
+   "demand": 1400
+  },
+  {
+   "id": "R045",
+   "municipality": 14944,
+   "demand": 800
+  },
+  {
+   "id": "R046",
+   "municipality": 14962,
+   "demand": 750
+  },
+  {
+   "id": "R047",
+   "municipality": 15013,
+   "demand": 550
+  },
+  {
+   "id": "R048",
+   "municipality": 15036,
+   "demand": 40
+  },
+  {
+   "id": "R049",
+   "municipality": 15103,
+   "demand": 1200
+  },
+  {
+   "id": "R050",
+   "municipality": 15112,
+   "demand": 40
+  },
+  {
+   "id": "R051",
+   "municipality": 15192,
+   "demand": 40
+  },
+  {
+   "id": "R052",
+   "municipality": 15196,
+   "demand": 2740
+  },
+  {
+   "id": "R053",
+   "municipality": 15315,
+   "demand": 40
+  },
+  {
+   "id": "R054",
+   "municipality": 15370,
+   "demand": 20
+  },
+  {
+   "id": "R055",
+   "municipality": 15410,
+   "demand": 15
+  },
+  {
+   "id": "R056",
+   "municipality": 15450,
+   "demand": 600
+  },
+  {
+   "id": "R057",
+   "municipality": 15552,
+   "demand": 50
+  },
+  {
+   "id": "R058",
+   "municipality": 15562,
+   "demand": 50
+  },
+  {
+   "id": "R059",
+   "municipality": 15710,
+   "demand": 600
+  },
+  {
+   "id": "R060",
+   "municipality": 15915,
+   "demand": 50
+  },
+  {
+   "id": "R061",
+   "municipality": 15977,
+   "demand": 800
+  },
+  {
+   "id": "R062",
+   "municipality": 16035,
+   "demand": 15
+  },
+  {
+   "id": "R063",
+   "municipality": 16299,
+   "demand": 15
+  },
+  {
+   "id": "R064",
+   "municipality": 16334,
+   "demand": 20
+  },
+  {
+   "id": "R065",
+   "municipality": 16464,
+   "demand": 20
+  },
+  {
+   "id": "R066",
+   "municipality": 16484,
+   "demand": 20
+  },
+  {
+   "id": "R067",
+   "municipality": 16533,
+   "demand": 50
+  },
+  {
+   "id": "R068",
+   "municipality": 16681,
+   "demand": 800
+  },
+  {
+   "id": "R069",
+   "municipality": 16800,
+   "demand": 30
+  },
+  {
+   "id": "R070",
+   "municipality": 16898,
+   "demand": 30
+  },
+  {
+   "id": "R071",
+   "municipality": 16911,
+   "demand": 30
+  },
+  {
+   "id": "R072",
+   "municipality": 16962,
+   "demand": 650
+  },
+  {
+   "id": "R073",
+   "municipality": 17109,
+   "demand": 200
+  },
+  {
+   "id": "R074",
+   "municipality": 17150,
+   "demand": 200
+  },
+  {
+   "id": "R075",
+   "municipality": 17154,
+   "demand": 40
+  },
+  {
+   "id": "R076",
+   "municipality": 17155,
+   "demand": 40
+  },
+  {
+   "id": "R077",
+   "municipality": 17173,
+   "demand": 40
+  },
+  {
+   "id": "R078",
+   "municipality": 17182,
+   "demand": 40
+  },
+  {
+   "id": "R079",
+   "municipality": 17200,
+   "demand": 4325
+  },
+  {
+   "id": "R080",
+   "municipality": 17316,
+   "demand": 200
+  },
+  {
+   "id": "R081",
+   "municipality": 17362,
+   "demand": 50
+  },
+  {
+   "id": "R082",
+   "municipality": 17637,
+   "demand": 15
+  },
+  {
+   "id": "R083",
+   "municipality": 17703,
+   "demand": 80
+  },
+  {
+   "id": "R084",
+   "municipality": 17796,
+   "demand": 10
+  },
+  {
+   "id": "R085",
+   "municipality": 17935,
+   "demand": 250
+  },
+  {
+   "id": "R086",
+   "municipality": 18000,
+   "demand": 40
+  },
+  {
+   "id": "R087",
+   "municipality": 18122,
+   "demand": 15
+  },
+  {
+   "id": "R088",
+   "municipality": 18168,
+   "demand": 15
+  },
+  {
+   "id": "R089",
+   "municipality": 18570,
+   "demand": 250
+  },
+  {
+   "id": "R090",
+   "municipality": 18641,
+   "demand": 80
+  },
+  {
+   "id": "R091",
+   "municipality": 18661,
+   "demand": 80
+  },
+  {
+   "id": "R092",
+   "municipality": 18688,
+   "demand": 1100
+  },
+  {
+   "id": "R093",
+   "municipality": 18774,
+   "demand": 60
+  },
+  {
+   "id": "R094",
+   "municipality": 18788,
+   "demand": 15
+  },
+  {
+   "id": "R095",
+   "municipality": 18797,
+   "demand": 250
+  },
+  {
+   "id": "R096",
+   "municipality": 18810,
+   "demand": 15
+  },
+  {
+   "id": "R097",
+   "municipality": 19035,
+   "demand": 10
+  },
+  {
+   "id": "R098",
+   "municipality": 19389,
+   "demand": 100
+  },
+  {
+   "id": "R099",
+   "municipality": 19426,
+   "demand": 80
+  },
+  {
+   "id": "R100",
+   "municipality": 19670,
+   "demand": 10
+  },
+  {
+   "id": "R101",
+   "municipality": 19985,
+   "demand": 10
+  },
+  {
+   "id": "R102",
+   "municipality": 20023,
+   "demand": 600
+  },
+  {
+   "id": "R103",
+   "municipality": 20149,
+   "demand": 20
+  },
+  {
+   "id": "R104",
+   "municipality": 20292,
+   "demand": 10
+  },
+  {
+   "id": "R105",
+   "municipality": 20653,
+   "demand": 80
+  },
+  {
+   "id": "R106",
+   "municipality": 20694,
+   "demand": 25
+  },
+  {
+   "id": "R107",
+   "municipality": 21006,
+   "demand": 235
+  },
+  {
+   "id": "R108",
+   "municipality": 21292,
+   "demand": 10
+  },
+  {
+   "id": "R109",
+   "municipality": 21339,
+   "demand": 10
+  },
+  {
+   "id": "R110",
+   "municipality": 21382,
+   "demand": 80
+  },
+  {
+   "id": "R111",
+   "municipality": 21392,
+   "demand": 10
+  },
+  {
+   "id": "R112",
+   "municipality": 21532,
+   "demand": 450
+  },
+  {
+   "id": "R113",
+   "municipality": 21760,
+   "demand": 10
+  },
+  {
+   "id": "R114",
+   "municipality": 21856,
+   "demand": 2800
+  }
+ ],
+ "candidates": [
+  7,
+  10,
+  42,
+  54,
+  77,
+  159,
+  599,
+  927,
+  1079,
+  1096,
+  1151,
+  1391,
+  1437,
+  1593,
+  1711,
+  1923,
+  2009,
+  2128,
+  2304,
+  2621,
+  3221,
+  3914,
+  4558,
+  4586,
+  4761,
+  5093,
+  5172,
+  5199,
+  5307,
+  5443,
+  5445,
+  5866,
+  6290,
+  6312,
+  6431,
+  6675,
+  6729,
+  6840,
+  7402,
+  7523,
+  7597,
+  7635,
+  7905,
+  7942,
+  8084,
+  8258,
+  8509,
+  8676,
+  8803,
+  9282,
+  9477,
+  9609,
+  9640,
+  9668,
+  10101,
+  10120,
+  10191,
+  10314,
+  10409,
+  10432,
+  10620,
+  10665,
+  10771,
+  10793,
+  11240,
+  11433,
+  11932,
+  12042,
+  12057,
+  12116,
+  12128,
+  12131,
+  12174,
+  12202,
+  12222,
+  12591,
+  12619,
+  12746,
+  12947,
+  13065,
+  13145,
+  13296,
+  13419,
+  13533,
+  13596,
+  13650,
+  13685,
+  13689,
+  13714,
+  13760,
+  13950,
+  14442,
+  14443,
+  14607,
+  14629,
+  14683,
+  14739,
+  14847,
+  14862,
+  14893,
+  14898,
+  14900,
+  14944,
+  14962,
+  15013,
+  15036,
+  15066,
+  15103,
+  15112,
+  15192,
+  15196,
+  15315,
+  15370,
+  15374,
+  15410,
+  15450,
+  15455,
+  15476,
+  15481,
+  15499,
+  15545,
+  15552,
+  15561,
+  15562,
+  15710,
+  15915,
+  15977,
+  16035,
+  16299,
+  16334,
+  16464,
+  16484,
+  16533,
+  16681,
+  16800,
+  16898,
+  16911,
+  16962,
+  17109,
+  17150,
+  17154,
+  17155,
+  17173,
+  17182,
+  17200,
+  17316,
+  17362,
+  17637,
+  17703,
+  17756,
+  17760,
+  17796,
+  17935,
+  18000,
+  18122,
+  18168,
+  18344,
+  18535,
+  18548,
+  18570,
+  18587,
+  18588,
+  18625,
+  18641,
+  18648,
+  18661,
+  18688,
+  18774,
+  18785,
+  18788,
+  18797,
+  18810,
+  18867,
+  19035,
+  19157,
+  19389,
+  19426,
+  19670,
+  19969,
+  19985,
+  20023,
+  20149,
+  20186,
+  20292,
+  20512,
+  20640,
+  20653,
+  20672,
+  20694,
+  20811,
+  20820,
+  20826,
+  20870,
+  20882,
+  20933,
+  20940,
+  21006,
+  21256,
+  21292,
+  21295,
+  21339,
+  21382,
+  21392,
+  21443,
+  21461,
+  21516,
+  21528,
+  21532,
+  21573,
+  21576,
+  21598,
+  21611,
+  21629,
+  21649,
+  21663,
+  21760,
+  21856
+ ]
+}

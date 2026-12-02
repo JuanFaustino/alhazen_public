@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inst02_17_region · 83 candidate cities · 12 rental + 5 resale stores · exact method · road distances (OSRM)</title>
+<style>
+ body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:24px;color:#1a1a1a;background:#fafafa}
+ h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;margin:16px 0 8px}
+ .meta{color:#555;font-size:12px;margin-bottom:12px}
+ .agg{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+ .agg div{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:8px 12px;font-size:13px}
+ .layout{display:flex;gap:24px;flex-wrap:wrap}
+ .card{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:16px}
+ svg text{font-family:inherit}
+ table{border-collapse:collapse;font-size:13px} td,th{border-bottom:1px solid #eee;padding:4px 10px;text-align:left}
+ .aloc td,.aloc th{border:1px solid #eee;text-align:center;padding:3px 8px} .aloc td:first-child{text-align:left}
+ .aloc .sec td{background:#f5f5f5} .aloc .tot td{background:#fafafa;border-top:2px solid #ccc}
+ .aloc tfoot td{font-size:12px;color:#444;text-align:left;padding-top:6px} .aloc small{color:#888}
+ .dica{color:#888;font-size:12px}
+ #kpis{width:100%} #kpis th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666}
+ #kpis td{vertical-align:top} #kpis tr:hover{background:#fafafa}
+ .kid{font-family:ui-monospace,Consolas,monospace;color:#1f6f8b;font-weight:600;white-space:nowrap}
+ .kval{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+
+ .kind{white-space:nowrap} .ajuda{color:#777;font-weight:400}
+ #kpisRol{overflow-x:auto}
+ #rede .inst{cursor:pointer} circle.pt{cursor:pointer} circle.pt:hover{stroke:#000;stroke-width:2}
+ #mapa svg{max-width:100%;height:auto}
+ .conv{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+ .graficos{display:flex;flex-direction:column;gap:14px;flex:1;min-width:320px}
+ .rotuloGraf{font-size:12px;font-weight:600;color:#444;margin-bottom:2px}
+ .ind{display:flex;flex-direction:column;gap:8px;min-width:210px}
+ .ind div{background:#fafafa;border:1px solid #eee;border-radius:8px;padding:7px 11px;font-size:12px}
+ .ind b{display:block;font-size:15px;font-variant-numeric:tabular-nums;margin-top:1px}
+ .ind small{color:#777}
+</style></head><body>
+<h1>inst02_17_region · 83 candidate cities · 12 rental + 5 resale stores · exact method · road distances (OSRM)</h1>
+<div class="meta" id="meta"></div>
+<div class="agg" id="agg"></div>
+<div class="layout">
+  <div class="card" style="flex:1;min-width:420px"><h2>Pareto front</h2>
+    <svg id="pareto" width="812" height="400" viewBox="0 0 812 400" style="max-width:100%;height:auto"></svg>
+    <div class="dica" id="legenda"></div>
+    <div class="dica">Click a point to see the details of the solution.</div>
+    <div id="inicio">
+      <div class="rotuloGraf" style="margin-top:14px">Start of the front: up to k=20,
+      cost on a logarithmic scale</div>
+      <svg id="paretoInicio" width="580" height="400" viewBox="0 0 580 400" style="max-width:100%;height:auto"></svg>
+    </div>
+    <div id="cauda">
+      <div class="rotuloGraf" style="margin-top:14px">Tail of the front: from k=20,
+      cost on a logarithmic scale</div>
+      <svg id="paretoLog" width="580" height="400" viewBox="0 0 580 400" style="max-width:100%;height:auto"></svg>
+    </div>
+    <h2 id="tituloPonto">Select a point</h2>
+    <h2>Solution indicators</h2>
+    <div id="kpisRol"><table id="kpis"></table></div>
+  </div>
+  <div class="card" id="cardConv" style="flex:1;min-width:420px;display:none">
+    <h2>Convergence curve</h2>
+    <div class="conv">
+      <div class="graficos">
+        <div>
+          <div class="rotuloGraf">Whole budget</div>
+          <svg id="convergencia" width="600" height="240" viewBox="0 0 600 240" style="max-width:100%;height:auto"></svg>
+        </div>
+        <div>
+          <div class="rotuloGraf" id="tituloZoom"></div>
+          <svg id="convZoom" width="600" height="240" viewBox="0 0 600 240" style="max-width:100%;height:auto"></svg>
+        </div>
+      </div>
+      <div id="convInd" class="ind"></div>
+    </div>
+    <div class="dica" id="convLegenda"></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px"><h2>Map of the solution</h2>
+  <div id="mapaVivoBox" style="display:none">
+    <div class="rotuloGraf" id="mapaVivoTitulo">Follows the selected point</div>
+    <svg id="mapaVivo" width="700" height="700" viewBox="0 0 700 700" style="max-width:100%;height:auto"></svg>
+    <div class="dica">Drawn in the browser from the coordinates, so it is redrawn for each
+    point clicked on the front. <b>Click a facility</b> to see only its connections; click again
+    (or outside) to go back. Rental store (green, medium) → facility (orange, large) → resale
+    store (purple, small), over the state borders. Blue: rental store → facility; red:
+    facility → resale store.</div>
+  </div>
+</div>
+<div class="layout" style="margin-top:16px">
+  <div class="card" style="flex:1;min-width:340px">
+    <h2>Allocation (store × facility)</h2>
+    <div id="alocacao" class="dica">—</div>
+  </div>
+</div>
+<script>
+const DADOS = {"cabecalho": "Solver: gurobi 13.0.2 / pyomo 6.10.1  ·  Python 3.14.5  ·  Alhazen 0.1.0  ·  2026-09-30 19:47", "agregados": {"Points on the front": 9, "Minimum cost": "26,410", "Maximum cost": "37,370", "Knee (k)": 3, "Total time": "5.8 s", "Mean optimality gap": "0.00%"}, "lojas": [{"i": 0, "codigo": "L001", "tipo": "locadora", "cidade": "BELO HORIZONTE", "uf": "MG", "cap": 50, "coord": [-19.93752429, -43.92645317]}, {"i": 1, "codigo": "L002", "tipo": "locadora", "cidade": "BELO HORIZONTE", "uf": "MG", "cap": 10, "coord": [-19.93752429, -43.92645317]}, {"i": 2, "codigo": "L003", "tipo": "locadora", "cidade": "BELO HORIZONTE", "uf": "MG", "cap": 40, "coord": [-19.93752429, -43.92645317]}, {"i": 3, "codigo": "L004", "tipo": "locadora", "cidade": "BETIM", "uf": "MG", "cap": 40, "coord": [-19.96537924, -44.1975511]}, {"i": 4, "codigo": "L005", "tipo": "locadora", "cidade": "CONFINS", "uf": "MG", "cap": 200, "coord": [-19.62994825, -43.99559609]}, {"i": 5, "codigo": "L006", "tipo": "locadora", "cidade": "CONTAGEM", "uf": "MG", "cap": 20, "coord": [-19.94344591, -44.06634465]}, {"i": 6, "codigo": "L007", "tipo": "locadora", "cidade": "ITAÚNA", "uf": "MG", "cap": 10, "coord": [-20.07443559, -44.57827658]}, {"i": 7, "codigo": "L008", "tipo": "locadora", "cidade": "NOVA LIMA", "uf": "MG", "cap": 10, "coord": [-19.98389299, -43.84978336]}, {"i": 8, "codigo": "L009", "tipo": "locadora", "cidade": "OURO PRETO", "uf": "MG", "cap": 10, "coord": [-20.38677637, -43.50644752]}, {"i": 9, "codigo": "L010", "tipo": "locadora", "cidade": "DIVINÓPOLIS", "uf": "MG", "cap": 10, "coord": [-20.14207397, -44.89388553]}, {"i": 10, "codigo": "L011", "tipo": "locadora", "cidade": "MARIANA", "uf": "MG", "cap": 10, "coord": [-20.37449323, -43.41614041]}, {"i": 11, "codigo": "L012", "tipo": "locadora", "cidade": "PEDRO LEOPOLDO", "uf": "MG", "cap": 10, "coord": [-19.61839589, -44.04588396]}, {"i": 12, "codigo": "R001", "tipo": "revenda", "cidade": "BELO HORIZONTE", "uf": "MG", "cap": 200, "coord": [-19.93752429, -43.92645317]}, {"i": 13, "codigo": "R002", "tipo": "revenda", "cidade": "DIVINÓPOLIS", "uf": "MG", "cap": 80, "coord": [-20.14207397, -44.89388553]}, {"i": 14, "codigo": "R003", "tipo": "revenda", "cidade": "BETIM", "uf": "MG", "cap": 60, "coord": [-19.96537924, -44.1975511]}, {"i": 15, "codigo": "R004", "tipo": "revenda", "cidade": "CONTAGEM", "uf": "MG", "cap": 30, "coord": [-19.94344591, -44.06634465]}, {"i": 16, "codigo": "R005", "tipo": "revenda", "cidade": "IPATINGA", "uf": "MG", "cap": 50, "coord": [-19.4810321, -42.52035111]}], "nomes": {"12746": "DIVINÓPOLIS/MG", "12202": "BELO HORIZONTE/MG", "12619": "CONTAGEM/MG", "13933": "RIBEIRÃO DAS NEVES/MG", "13419": "MARIANA/MG", "12591": "CONFINS/MG", "14032": "SANTA LUZIA/MG", "13145": "ITAÚNA/MG", "13594": "NOVA ERA/MG", "12222": "BETIM/MG"}, "kpis_dic": [{"id": "1", "chave": "k", "rotulo": "Facilities in operation: those that receive flow; the second objective"}, {"id": "2", "chave": "custo_logistico", "rotulo": "Transportation cost: Σ flow × distance; the first objective"}, {"id": "3", "chave": "veiculos_movimentados", "rotulo": "Vehicles moved: total supply = total demand, the same at every point"}, {"id": "4", "chave": "throughput_min", "rotulo": "Minimum load per facility: vehicles entering the least loaded one"}, {"id": "5", "chave": "throughput_medio", "rotulo": "Mean load per facility: vehicles moved ÷ facilities in operation"}, {"id": "6", "chave": "throughput_max", "rotulo": "Maximum load per facility: the most loaded one; with the minimum, it measures the imbalance"}, {"id": "7", "chave": "gap_vs_exato", "rotulo": "Gap: against the exact method at this k; above 0 is worse, 0 is equal, below 0 is better"}, {"id": "8", "chave": "gap", "rotulo": "Optimality gap: 0 = optimal; above 0 = gap left when the time limit stopped the solver"}], "kpis_ocultos": ["tempo_execucao_seg", "payback", "distancia_total_km", "distancia_media_por_veiculo", "num_instalacoes_abertas"], "referencia": [], "anteriores": [], "convergencia": null, "geo": {"instalacoes": {"12202": [-19.93752429, -43.92645317], "12222": [-19.96537924, -44.1975511], "12591": [-19.62994825, -43.99559609], "12619": [-19.94344591, -44.06634465], "12746": [-20.14207397, -44.89388553], "13145": [-20.07443559, -44.57827658], "13419": [-20.37449323, -43.41614041], "13594": [-19.76442307, -43.03545685], "13933": [-19.76602202, -44.08582365], "14032": [-19.76761685, -43.85000726]}, "ufs": {"MG": [[[-44.2, -14.2], [-44.2, -14.3], [-44.1, -14.3], [-44.0, -14.3], [-43.9, -14.3], [-43.8, -14.3], [-43.8, -14.4], [-43.8, -14.5], [-43.9, -14.5], [-43.9, -14.6], [-43.9, -14.7], [-43.8, -14.7], [-43.7, -14.7], [-43.6, -14.8], [-43.5, -14.8], [-43.5, -14.7], [-43.4, -14.7], [-43.3, -14.7], [-43.2, -14.7], [-43.1, -14.7], [-43.0, -14.7], [-42.9, -14.7], [-42.9, -14.8], [-42.9, -14.7], [-42.9, -14.8], [-42.8, -14.8], [-42.8, -14.9], [-42.7, -14.9], [-42.6, -14.9], [-42.6, -15.0], [-42.5, -15.0], [-42.4, -15.0], [-42.4, -15.1], [-42.3, -15.1], [-42.2, -15.1], [-42.1, -15.1], [-42.1, -15.2], [-42.0, -15.2], [-41.9, -15.2], [-41.9, -15.1], [-41.8, -15.1], [-41.6, -15.2], [-41.5, -15.4], [-41.4, -15.5], [-41.3, -15.6], [-41.3, -15.7], [-41.3, -15.8], [-41.2, -15.8], [-41.2, -15.7], [-41.2, -15.8], [-41.1, -15.8], [-41.1, -15.7], [-41.0, -15.7], [-40.9, -15.7], [-40.8, -15.7], [-40.7, -15.7], [-40.6, -15.7], [-40.6, -15.8], [-40.5, -15.8], [-40.4, -15.8], [-40.3, -15.8], [-40.2, -15.8], [-40.2, -15.9], [-40.1, -15.9], [-40.1, -16.0], [-40.0, -16.0], [-39.9, -16.0], [-39.9, -16.1], [-39.9, -16.2], [-39.9, -16.3], [-40.0, -16.3], [-40.0, -16.4], [-40.1, -16.4], [-40.1, -16.5], [-40.1, -16.4], [-40.1, -16.5], [-40.2, -16.5], [-40.2, -16.6], [-40.3, -16.6], [-40.3, -16.7], [-40.3, -16.8], [-40.4, -16.8], [-40.3, -16.8], [-40.2, -16.8], [-40.2, -16.9], [-40.3, -16.9], [-40.4, -16.9], [-40.5, -16.9], [-40.5, -17.0], [-40.6, -17.0], [-40.6, -17.1], [-40.6, -17.2], [-40.5, -17.2], [-40.6, -17.2], [-40.6, -17.3], [-40.5, -17.3], [-40.6, -17.3], [-40.6, -17.4], [-40.5, -17.4], [-40.5, -17.5], [-40.5, -17.6], [-40.4, -17.6], [-40.3, -17.6], [-40.3, -17.7], [-40.2, -17.7], [-40.2, -17.8], [-40.2, -17.9], [-40.3, -17.9], [-40.2, -17.9], [-40.2, -18.0], [-40.3, -18.0], [-40.3, -17.9], [-40.4, -17.9], [-40.5, -17.9], [-40.6, -17.9], [-40.6, -18.0], [-40.7, -18.0], [-40.8, -18.0], [-40.8, -17.9], [-40.8, -18.0], [-40.8, -17.9], [-40.8, -18.0], [-40.9, -18.0], [-40.8, -18.1], [-40.8, -18.2], [-40.8, -18.1], [-40.9, -18.1], [-41.0, -18.1], [-41.0, -18.2], [-41.1, -18.2], [-41.0, -18.2], [-41.1, -18.2], [-41.1, -18.3], [-41.2, -18.3], [-41.1, -18.3], [-41.1, -18.4], [-41.2, -18.4], [-41.1, -18.4], [-41.2, -18.4], [-41.0, -18.5], [-41.0, -18.6], [-41.0, -18.7], [-40.9, -18.7], [-40.9, -18.8], [-41.0, -18.8], [-41.1, -18.8], [-41.2, -18.8], [-41.2, -18.9], [-41.1, -18.9], [-41.1, -19.0], [-41.0, -19.0], [-41.1, -19.0], [-41.1, -19.1], [-41.0, -19.1], [-40.9, -19.1], [-41.0, -19.1], [-41.0, -19.2], [-40.9, -19.2], [-40.9, -19.3], [-40.9, -19.4], [-41.0, -19.4], [-40.9, -19.5], [-41.0, -19.5], [-41.0, -19.6], [-41.1, -19.6], [-41.1, -19.7], [-41.2, -19.7], [-41.2, -19.8], [-41.2, -19.9], [-41.3, -19.9], [-41.3, -20.0], [-41.3, -20.1], [-41.4, -20.1], [-41.4, -20.2], [-41.6, -20.2], [-41.7, -20.2], [-41.8, -20.2], [-41.8, -20.3], [-41.9, -20.3], [-41.8, -20.3], [-41.9, -20.4], [-41.8, -20.4], [-41.8, -20.5], [-41.8, -20.6], [-41.9, -20.6], [-41.8, -20.6], [-41.8, -20.7], [-41.9, -20.7], [-41.9, -20.8], [-41.9, -20.7], [-41.9, -20.8], [-41.9, -20.9], [-42.0, -20.9], [-42.1, -20.9], [-42.1, -21.0], [-42.1, -21.1], [-42.2, -21.1], [-42.2, -21.2], [-42.2, -21.3], [-42.2, -21.4], [-42.3, -21.4], [-42.3, -21.5], [-42.2, -21.5], [-42.3, -21.5], [-42.3, -21.6], [-42.4, -21.6], [-42.3, -21.6], [-42.3, -21.7], [-42.3, -21.6], [-42.3, -21.7], [-42.3, -21.6], [-42.3, -21.7], [-42.3, -21.8], [-42.4, -21.7], [-42.4, -21.8], [-42.5, -21.8], [-42.6, -21.8], [-42.6, -21.9], [-42.7, -21.9], [-42.8, -21.9], [-42.9, -22.0], [-43.0, -22.0], [-43.0, -22.1], [-43.1, -22.1], [-43.1, -22.0], [-43.2, -22.0], [-43.3, -22.0], [-43.4, -22.0], [-43.4, -22.1], [-43.5, -22.1], [-43.6, -22.1], [-43.7, -22.1], [-43.8, -22.1], [-43.9, -22.1], [-44.0, -22.1], [-44.0, -22.2], [-44.0, -22.1], [-44.0, -22.2], [-44.1, -22.2], [-44.2, -22.2], [-44.2, -22.3], [-44.3, -22.3], [-44.3, -22.2], [-44.3, -22.3], [-44.3, -22.2], [-44.3, -22.3], [-44.3, -22.2], [-44.4, -22.3], [-44.4, -22.2], [-44.4, -22.3], [-44.4, -22.2], [-44.4, -22.3], [-44.4, -22.2], [-44.4, -22.3], [-44.4, -22.2], [-44.4, -22.3], [-44.5, -22.3], [-44.6, -22.3], [-44.6, -22.4], [-44.7, -22.4], [-44.8, -22.4], [-44.9, -22.4], [-45.0, -22.5], [-45.1, -22.5], [-45.2, -22.5], [-45.2, -22.6], [-45.3, -22.6], [-45.4, -22.6], [-45.5, -22.6], [-45.6, -22.7], [-45.6, -22.6], [-45.5, -22.6], [-45.6, -22.6], [-45.7, -22.6], [-45.7, -22.7], [-45.8, -22.7], [-45.7, -22.7], [-45.7, -22.8], [-45.8, -22.8], [-45.8, -22.9], [-45.8, -22.8], [-45.9, -22.8], [-45.9, -22.9], [-45.9, -22.8], [-45.9, -22.9], [-46.0, -22.9], [-46.1, -22.9], [-46.2, -22.9], [-46.3, -22.9], [-46.4, -22.9], [-46.4, -22.8], [-46.3, -22.8], [-46.4, -22.8], [-46.4, -22.7], [-46.5, -22.7], [-46.4, -22.7], [-46.4, -22.6], [-46.4, -22.5], [-46.4, -22.6], [-46.4, -22.5], [-46.5, -22.5], [-46.5, -22.4], [-46.6, -22.4], [-46.7, -22.4], [-46.7, -22.3], [-46.7, -22.2], [-46.6, -22.2], [-46.6, -22.1], [-46.7, -22.1], [-46.7, -22.0], [-46.6, -22.0], [-46.6, -21.9], [-46.7, -21.9], [-46.6, -21.9], [-46.7, -21.9], [-46.7, -21.8], [-46.6, -21.8], [-46.6, -21.7], [-46.6, -21.6], [-46.5, -21.6], [-46.5, -21.5], [-46.5, -21.4], [-46.6, -21.4], [-46.7, -21.4], [-46.8, -21.4], [-46.9, -21.4], [-47.0, -21.4], [-47.0, -21.3], [-47.0, -21.2], [-47.1, -21.2], [-47.1, -21.1], [-47.1, -21.0], [-47.2, -21.0], [-47.1, -21.0], [-47.2, -21.0], [-47.2, -20.9], [-47.2, -20.8], [-47.2, -20.7], [-47.1, -20.7], [-47.1, -20.6], [-47.1, -20.5], [-47.2, -20.5], [-47.3, -20.5], [-47.3, -20.4], [-47.3, -20.3], [-47.2, -20.3], [-47.2, -20.2], [-47.3, -20.2], [-47.3, -20.1], [-47.4, -20.1], [-47.4, -20.0], [-47.5, -20.0], [-47.6, -20.0], [-47.6, -20.1], [-47.7, -20.0], [-47.8, -20.0], [-47.9, -20.0], [-47.9, -20.1], [-48.0, -20.1], [-48.0, -20.0], [-48.0, -20.1], [-48.1, -20.1], [-48.2, -20.1], [-48.2, -20.0], [-48.2, -20.1], [-48.3, -20.1], [-48.4, -20.1], [-48.5, -20.1], [-48.6, -20.1], [-48.6, -20.2], [-48.7, -20.2], [-48.7, -20.1], [-48.8, -20.1], [-48.8, -20.2], [-48.9, -20.2], [-48.9, -20.3], [-48.9, -20.4], [-49.0, -20.4], [-49.0, -20.3], [-49.0, -20.2], [-49.0, -20.1], [-49.1, -20.1], [-49.1, -20.2], [-49.1, -20.3], [-49.2, -20.3], [-49.3, -20.3], [-49.3, -20.2], [-49.3, -20.1], [-49.3, -20.0], [-49.2, -20.0], [-49.3, -20.0], [-49.4, -20.0], [-49.5, -20.0], [-49.5, -19.9], [-49.6, -19.9], [-49.7, -19.9], [-49.8, -19.9], [-49.9, -19.9], [-50.0, -19.9], [-50.1, -19.9], [-50.2, -19.9], [-50.3, -19.9], [-50.4, -19.9], [-50.4, -19.8], [-50.5, -19.8], [-50.6, -19.8], [-50.6, -19.9], [-50.7, -19.9], [-50.8, -19.9], [-50.8, -20.0], [-50.9, -20.0], [-51.0, -20.0], [-51.0, -20.1], [-51.0, -20.0], [-51.0, -19.9], [-51.0, -19.8], [-51.0, -19.7], [-51.0, -19.6], [-50.9, -19.6], [-50.9, -19.5], [-51.0, -19.5], [-50.9, -19.5], [-50.8, -19.5], [-50.9, -19.4], [-50.8, -19.4], [-50.8, -19.3], [-50.8, -19.2], [-50.7, -19.2], [-50.7, -19.1], [-50.6, -19.1], [-50.5, -19.1], [-50.5, -19.0], [-50.5, -18.9], [-50.4, -18.9], [-50.4, -18.8], [-50.3, -18.7], [-50.2, -18.7], [-50.1, -18.7], [-50.1, -18.6], [-50.0, -18.6], [-49.9, -18.6], [-49.8, -18.6], [-49.7, -18.6], [-49.6, -18.6], [-49.6, -18.5], [-49.6, -18.6], [-49.5, -18.5], [-49.5, -18.6], [-49.4, -18.6], [-49.3, -18.6], [-49.3, -18.5], [-49.2, -18.5], [-49.2, -18.4], [-49.1, -18.4], [-49.0, -18.4], [-49.0, -18.3], [-48.9, -18.3], [-48.8, -18.4], [-48.8, -18.3], [-48.7, -18.4], [-48.7, -18.3], [-48.7, -18.4], [-48.7, -18.3], [-48.6, -18.3], [-48.5, -18.3], [-48.5, -18.4], [-48.4, -18.4], [-48.3, -18.4], [-48.3, -18.3], [-48.2, -18.3], [-48.2, -18.4], [-48.1, -18.4], [-48.0, -18.4], [-48.0, -18.5], [-47.9, -18.5], [-47.9, -18.4], [-47.8, -18.4], [-47.7, -18.4], [-47.7, -18.3], [-47.6, -18.3], [-47.6, -18.2], [-47.6, -18.3], [-47.6, -18.2], [-47.5, -18.2], [-47.4, -18.2], [-47.4, -18.1], [-47.3, -18.1], [-47.3, -18.0], [-47.3, -17.9], [-47.4, -17.9], [-47.4, -17.8], [-47.3, -17.8], [-47.3, -17.7], [-47.3, -17.6], [-47.3, -17.5], [-47.4, -17.5], [-47.5, -17.5], [-47.5, -17.4], [-47.5, -17.3], [-47.5, -17.4], [-47.5, -17.3], [-47.5, -17.4], [-47.5, -17.3], [-47.5, -17.4], [-47.4, -17.4], [-47.5, -17.3], [-47.4, -17.3], [-47.4, -17.2], [-47.3, -17.2], [-47.4, -17.2], [-47.3, -17.2], [-47.3, -17.1], [-47.3, -17.2], [-47.3, -17.1], [-47.3, -17.2], [-47.3, -17.1], [-47.2, -17.1], [-47.2, -17.0], [-47.2, -17.1], [-47.2, -17.0], [-47.1, -17.0], [-47.2, -17.0], [-47.1, -17.0], [-47.1, -16.9], [-47.2, -16.9], [-47.2, -16.8], [-47.2, -16.7], [-47.3, -16.7], [-47.2, -16.7], [-47.3, -16.7], [-47.2, -16.7], [-47.3, -16.7], [-47.3, -16.6], [-47.4, -16.6], [-47.4, -16.5], [-47.5, -16.5], [-47.5, -16.4], [-47.4, -16.4], [-47.4, -16.3], [-47.3, -16.3], [-47.3, -16.2], [-47.4, -16.1], [-47.3, -16.1], [-47.4, -16.1], [-47.3, -16.1], [-47.3, -16.0], [-47.2, -16.0], [-47.2, -15.9], [-47.1, -15.9], [-47.1, -16.0], [-47.0, -15.9], [-46.9, -15.9], [-46.8, -15.9], [-46.8, -15.8], [-46.8, -15.7], [-46.9, -15.7], [-46.9, -15.6], [-47.0, -15.6], [-46.9, -15.5], [-46.9, -15.4], [-46.9, -15.3], [-46.8, -15.3], [-46.9, -15.3], [-46.9, -15.2], [-46.9, -15.1], [-46.9, -15.0], [-46.8, -15.0], [-46.7, -15.0], [-46.7, -15.1], [-46.6, -15.1], [-46.5, -15.1], [-46.5, -15.0], [-46.5, -14.9], [-46.5, -14.8], [-46.6, -14.8], [-46.5, -14.8], [-46.5, -14.7], [-46.4, -14.7], [-46.4, -14.8], [-46.3, -14.8], [-46.3, -14.9], [-46.2, -14.9], [-46.1, -14.9], [-46.0, -14.9], [-46.0, -15.0], [-46.0, -15.1], [-46.0, -15.2], [-46.1, -15.2], [-46.1, -15.3], [-46.0, -15.3], [-46.1, -15.2], [-46.0, -15.2], [-46.0, -15.1], [-45.9, -15.1], [-45.9, -15.2], [-45.9, -15.1], [-45.8, -15.1], [-45.7, -15.1], [-45.7, -15.0], [-45.6, -15.0], [-45.6, -14.9], [-45.5, -14.9], [-45.5, -15.0], [-45.5, -14.9], [-45.4, -14.9], [-45.3, -14.9], [-45.3, -14.8], [-45.2, -14.8], [-45.2, -14.7], [-45.2, -14.8], [-45.2, -14.7], [-45.1, -14.7], [-45.1, -14.8], [-45.1, -14.7], [-45.0, -14.7], [-45.0, -14.6], [-44.9, -14.6], [-45.0, -14.6], [-44.9, -14.6], [-44.8, -14.6], [-44.9, -14.6], [-44.8, -14.5], [-44.7, -14.5], [-44.7, -14.4], [-44.6, -14.4], [-44.6, -14.3], [-44.5, -14.3], [-44.4, -14.3], [-44.3, -14.3], [-44.3, -14.2], [-44.2, -14.2], [-44.2, -14.3], [-44.2, -14.2], [-44.2, -14.3], [-44.2, -14.2]]]}}, "pontos": [{"k": 1, "custo": 37370.0, "kpis": {"k": 1, "custo_logistico": 37370.0, "distancia_total_km": 37370.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 88.97619047619048, "num_instalacoes_abertas": 1, "throughput_min": 420, "throughput_medio": 420.0, "throughput_max": 420, "tempo_execucao_seg": 0.0937081000301987, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12202, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 200}, {"loja": "L006", "instalacao": 12202, "fluxo": 20}, {"loja": "L007", "instalacao": 12202, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 12202, "fluxo": 10}, {"loja": "L010", "instalacao": 12202, "fluxo": 10}, {"loja": "L011", "instalacao": 12202, "fluxo": 10}, {"loja": "L012", "instalacao": 12202, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12202, "fluxo": 80}, {"loja": "R003", "instalacao": 12202, "fluxo": 60}, {"loja": "R004", "instalacao": 12202, "fluxo": 30}, {"loja": "R005", "instalacao": 12202, "fluxo": 50}]}, {"k": 2, "custo": 30250.0, "kpis": {"k": 2, "custo_logistico": 30250.0, "distancia_total_km": 30250.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 72.02380952380952, "num_instalacoes_abertas": 2, "throughput_min": 80, "throughput_medio": 210.0, "throughput_max": 340, "tempo_execucao_seg": 0.13521660002879798, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12746, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 200}, {"loja": "L006", "instalacao": 12746, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 12202, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 12202, "fluxo": 10}, {"loja": "L012", "instalacao": 12202, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12746, "fluxo": 80}, {"loja": "R003", "instalacao": 12202, "fluxo": 60}, {"loja": "R004", "instalacao": 12202, "fluxo": 30}, {"loja": "R005", "instalacao": 12202, "fluxo": 50}]}, {"k": 3, "custo": 27320.0, "kpis": {"k": 3, "custo_logistico": 27320.0, "distancia_total_km": 27320.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 65.04761904761905, "num_instalacoes_abertas": 3, "throughput_min": 50, "throughput_medio": 140.0, "throughput_max": 290, "tempo_execucao_seg": 0.15280640008859336, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12746, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 180}, {"loja": "L005", "instalacao": 13594, "fluxo": 20}, {"loja": "L006", "instalacao": 12746, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13594, "fluxo": 10}, {"loja": "L012", "instalacao": 13594, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12746, "fluxo": 80}, {"loja": "R003", "instalacao": 12202, "fluxo": 60}, {"loja": "R004", "instalacao": 12202, "fluxo": 30}, {"loja": "R005", "instalacao": 13594, "fluxo": 50}]}, {"k": 4, "custo": 26760.0, "kpis": {"k": 4, "custo_logistico": 26760.0, "distancia_total_km": 26760.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 63.714285714285715, "num_instalacoes_abertas": 4, "throughput_min": 20, "throughput_medio": 105.0, "throughput_max": 200, "tempo_execucao_seg": 0.15923539991490543, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12746, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 80}, {"loja": "L005", "instalacao": 12591, "fluxo": 120}, {"loja": "L006", "instalacao": 12746, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13594, "fluxo": 10}, {"loja": "L012", "instalacao": 12202, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12746, "fluxo": 80}, {"loja": "R003", "instalacao": 12591, "fluxo": 60}, {"loja": "R004", "instalacao": 12591, "fluxo": 30}, {"loja": "R005", "instalacao": 12591, "fluxo": 30}, {"loja": "R005", "instalacao": 13594, "fluxo": 20}]}, {"k": 5, "custo": 26610.0, "kpis": {"k": 5, "custo_logistico": 26610.0, "distancia_total_km": 26610.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 63.357142857142854, "num_instalacoes_abertas": 5, "throughput_min": 20, "throughput_medio": 84.0, "throughput_max": 200, "tempo_execucao_seg": 0.16904739988967776, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12746, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 80}, {"loja": "L005", "instalacao": 12591, "fluxo": 90}, {"loja": "L005", "instalacao": 14032, "fluxo": 30}, {"loja": "L006", "instalacao": 12746, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13594, "fluxo": 10}, {"loja": "L012", "instalacao": 12202, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12746, "fluxo": 80}, {"loja": "R003", "instalacao": 12591, "fluxo": 60}, {"loja": "R004", "instalacao": 12591, "fluxo": 30}, {"loja": "R005", "instalacao": 13594, "fluxo": 20}, {"loja": "R005", "instalacao": 14032, "fluxo": 30}]}, {"k": 6, "custo": 26470.0, "kpis": {"k": 6, "custo_logistico": 26470.0, "distancia_total_km": 26470.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 63.023809523809526, "num_instalacoes_abertas": 6, "throughput_min": 20, "throughput_medio": 70.0, "throughput_max": 200, "tempo_execucao_seg": 0.08656279998831451, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12222, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 90}, {"loja": "L005", "instalacao": 12222, "fluxo": 70}, {"loja": "L005", "instalacao": 12619, "fluxo": 10}, {"loja": "L005", "instalacao": 14032, "fluxo": 30}, {"loja": "L006", "instalacao": 12619, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13594, "fluxo": 10}, {"loja": "L012", "instalacao": 12222, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12222, "fluxo": 60}, {"loja": "R002", "instalacao": 12746, "fluxo": 20}, {"loja": "R003", "instalacao": 12222, "fluxo": 60}, {"loja": "R004", "instalacao": 12619, "fluxo": 30}, {"loja": "R005", "instalacao": 13594, "fluxo": 20}, {"loja": "R005", "instalacao": 14032, "fluxo": 30}]}, {"k": 7, "custo": 26430.0, "kpis": {"k": 7, "custo_logistico": 26430.0, "distancia_total_km": 26430.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 62.92857142857143, "num_instalacoes_abertas": 7, "throughput_min": 10, "throughput_medio": 60.0, "throughput_max": 200, "tempo_execucao_seg": 0.09684230014681816, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12222, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 90}, {"loja": "L005", "instalacao": 12222, "fluxo": 80}, {"loja": "L005", "instalacao": 14032, "fluxo": 30}, {"loja": "L006", "instalacao": 12619, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13594, "fluxo": 10}, {"loja": "L012", "instalacao": 13933, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12222, "fluxo": 60}, {"loja": "R002", "instalacao": 12746, "fluxo": 20}, {"loja": "R003", "instalacao": 12222, "fluxo": 60}, {"loja": "R004", "instalacao": 12619, "fluxo": 20}, {"loja": "R004", "instalacao": 13933, "fluxo": 10}, {"loja": "R005", "instalacao": 13594, "fluxo": 20}, {"loja": "R005", "instalacao": 14032, "fluxo": 30}]}, {"k": 8, "custo": 26420.0, "kpis": {"k": 8, "custo_logistico": 26420.0, "distancia_total_km": 26420.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 62.904761904761905, "num_instalacoes_abertas": 8, "throughput_min": 10, "throughput_medio": 52.5, "throughput_max": 200, "tempo_execucao_seg": 0.054845500038936734, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12222, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 90}, {"loja": "L005", "instalacao": 12222, "fluxo": 70}, {"loja": "L005", "instalacao": 12619, "fluxo": 10}, {"loja": "L005", "instalacao": 14032, "fluxo": 30}, {"loja": "L006", "instalacao": 12619, "fluxo": 20}, {"loja": "L007", "instalacao": 12746, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13419, "fluxo": 10}, {"loja": "L012", "instalacao": 13933, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12222, "fluxo": 60}, {"loja": "R002", "instalacao": 12746, "fluxo": 20}, {"loja": "R003", "instalacao": 12222, "fluxo": 50}, {"loja": "R003", "instalacao": 13933, "fluxo": 10}, {"loja": "R004", "instalacao": 12619, "fluxo": 30}, {"loja": "R005", "instalacao": 13419, "fluxo": 10}, {"loja": "R005", "instalacao": 13594, "fluxo": 10}, {"loja": "R005", "instalacao": 14032, "fluxo": 30}]}, {"k": 9, "custo": 26410.0, "kpis": {"k": 9, "custo_logistico": 26410.0, "distancia_total_km": 26410.0, "veiculos_movimentados": 420, "distancia_media_por_veiculo": 62.88095238095238, "num_instalacoes_abertas": 9, "throughput_min": 10, "throughput_medio": 46.666666666666664, "throughput_max": 200, "tempo_execucao_seg": 0.054777299985289574, "gap": 0.0, "payback": null, "gap_vs_exato": null}, "alocacoes": [{"loja": "L001", "instalacao": 12202, "fluxo": 50}, {"loja": "L002", "instalacao": 12202, "fluxo": 10}, {"loja": "L003", "instalacao": 12202, "fluxo": 40}, {"loja": "L004", "instalacao": 12222, "fluxo": 40}, {"loja": "L005", "instalacao": 12202, "fluxo": 90}, {"loja": "L005", "instalacao": 12222, "fluxo": 70}, {"loja": "L005", "instalacao": 12619, "fluxo": 10}, {"loja": "L005", "instalacao": 14032, "fluxo": 30}, {"loja": "L006", "instalacao": 12619, "fluxo": 20}, {"loja": "L007", "instalacao": 13145, "fluxo": 10}, {"loja": "L008", "instalacao": 12202, "fluxo": 10}, {"loja": "L009", "instalacao": 13594, "fluxo": 10}, {"loja": "L010", "instalacao": 12746, "fluxo": 10}, {"loja": "L011", "instalacao": 13419, "fluxo": 10}, {"loja": "L012", "instalacao": 13933, "fluxo": 10}, {"loja": "R001", "instalacao": 12202, "fluxo": 200}, {"loja": "R002", "instalacao": 12222, "fluxo": 50}, {"loja": "R002", "instalacao": 12746, "fluxo": 10}, {"loja": "R002", "instalacao": 13145, "fluxo": 10}, {"loja": "R002", "instalacao": 13933, "fluxo": 10}, {"loja": "R003", "instalacao": 12222, "fluxo": 60}, {"loja": "R004", "instalacao": 12619, "fluxo": 30}, {"loja": "R005", "instalacao": 13419, "fluxo": 10}, {"loja": "R005", "instalacao": 13594, "fluxo": 10}, {"loja": "R005", "instalacao": 14032, "fluxo": 30}]}]};
+function fmt(v){ if(v===null||v===undefined) return "N/A"; if(typeof v==="number") return Number.isInteger(v)?v.toLocaleString("en-US"):v.toFixed(2); return v; }
+document.getElementById("meta").textContent = DADOS.cabecalho || "";
+document.getElementById("agg").innerHTML =
+  Object.entries(DADOS.agregados).map(([k,v])=>`<div><b>${k}</b><br>${fmt(v)}</div>`).join("");
+
+const pts=DADOS.pontos, ref=DADOS.referencia||[];
+
+const ANTERIORES=(DADOS.anteriores||[]).map((a,i)=>({...a, cor:["#ff7f0e","#9467bd","#2ca02c"][i%3]}));
+const MARGEM_ACERTO=0.05;
+
+const ks=pts.map(p=>p.k).concat(ref.map(p=>p.k));
+const cs=pts.map(p=>p.custo).concat(ref.map(p=>p.custo));
+const kmin=Math.min(...ks),kmax=Math.max(...ks),cmin=Math.min(...cs),cmax=Math.max(...cs);
+
+const CORTE_CAUDA = 20;
+function desenharPareto(svgId, log, desdeK, ateK){
+  const svg=document.getElementById(svgId);
+
+  const W=+svg.getAttribute("width"), H=+svg.getAttribute("height"), m={l:75,r:20,t:20,b:50};
+  const k0 = desdeK || 0, k1 = ateK || Infinity;
+  const dentro = p => p.k>=k0 && p.k<=k1;
+  const meus = pts.filter(dentro), deles = ref.filter(dentro);
+  if(meus.length < 2) return false;
+  const outros = ANTERIORES.map(a=>({...a, pontos:a.pontos.filter(dentro)}))
+                           .filter(a=>a.pontos.length);
+  const todos = meus.concat(deles, ...outros.map(a=>a.pontos));
+  const kk = todos.map(p=>p.k);
+
+  const cc = todos.map(p=>p.custo).concat(deles.map(p=>p.custo*(1+MARGEM_ACERTO)));
+  const kmin=Math.min(...kk), kmax=Math.max(...kk);
+  const cmin=Math.min(...cc), cmax=Math.max(...cc);
+  const lo=log?Math.log10(cmin):cmin, hi=log?Math.log10(cmax):cmax;
+  const sx=k=>m.l+(kmax===kmin?0:(k-kmin)/(kmax-kmin))*(W-m.l-m.r);
+  const sy=c=>{const v=log?Math.log10(c):c;
+    return H-m.b-(hi===lo?0:(v-lo)/(hi-lo))*(H-m.t-m.b);};
+  const rotulo=v=>v>=1e6?(v/1e6).toFixed(2)+" M":Math.round(v).toLocaleString("en-US");
+  let s="";
+  for(let i=0;i<=4;i++){
+    const v=log?Math.pow(10, lo+(hi-lo)*i/4):cmin+(cmax-cmin)*i/4, y=sy(v);
+    s+=`<line x1='${m.l}' y1='${y}' x2='${W-m.r}' y2='${y}' stroke='#eee'/>`
+     + `<text x='${m.l-8}' y='${y+3}' text-anchor='end' font-size='10' fill='#555'>${rotulo(v)}</text>`;
+  }
+  const xs=[...new Set(kk)].sort((a,b)=>a-b).filter(Number.isFinite);
+  const passo=Math.max(1,Math.ceil(xs.length/12));
+  xs.forEach((k,i)=>{ if(i%passo!==0 && i!==xs.length-1) return; const x=sx(k);
+    s+=`<line x1='${x}' y1='${m.t}' x2='${x}' y2='${H-m.b}' stroke='#f4f4f4'/>`
+     + `<text x='${x}' y='${H-m.b+16}' text-anchor='middle' font-size='10' fill='#555'>${k}</text>`;});
+  s+=`<line x1='${m.l}' y1='${H-m.b}' x2='${W-m.r}' y2='${H-m.b}' stroke='#333'/>`
+   + `<line x1='${m.l}' y1='${m.t}' x2='${m.l}' y2='${H-m.b}' stroke='#333'/>`
+   + `<text x='${W/2}' y='${H-6}' text-anchor='middle' font-size='12'>number of facilities (k)</text>`
+   + `<text x='16' y='${H/2}' text-anchor='middle' font-size='12' transform='rotate(-90 16 ${H/2})'>`
+   + `transportation cost${log?" (log)":""}</text>`;
+
+  const raio=log?3.5:5, classe=log?"":" class='pt'";
+  let corpo="";
+
+  if(deles.length){
+    deles.slice().sort((a,b)=>a.k-b.k).forEach(p=>{
+      const y0=sy(p.custo), y1=sy(p.custo*(1+MARGEM_ACERTO)), x=sx(p.k);
+      corpo+=`<line x1='${x}' y1='${y0}' x2='${x}' y2='${y1}' stroke='#d62728'`
+           + ` stroke-opacity='0.25' stroke-width='${raio*1.6}'/>`;});
+  }
+
+  outros.forEach(a=>{
+    const ps=a.pontos.slice().sort((x,y)=>x.k-y.k);
+    corpo+=`<polyline points='${ps.map(p=>`${sx(p.k)},${sy(p.custo)}`).join(" ")}' fill='none'`
+         + ` stroke='${a.cor}' stroke-width='1.2' stroke-opacity='0.8'/>`;
+    ps.forEach(p=>{
+      corpo+=`<circle cx='${sx(p.k)}' cy='${sy(p.custo)}' r='${raio}' fill='${a.cor}'`
+           + ` fill-opacity='0.85'><title>${a.rotulo} · k=${p.k} · `
+           + `${Math.round(p.custo).toLocaleString("en-US")}</title></circle>`;});
+  });
+
+  corpo+=`<polyline points='${meus.map(p=>`${sx(p.k)},${sy(p.custo)}`).join(" ")}' fill='none'`
+       + ` stroke='#1f77b4' stroke-width='1.5'/>`;
+
+  meus.forEach((p)=>{const i=pts.indexOf(p);
+    corpo+=`<circle${classe} data-i='${i}' cx='${sx(p.k)}' cy='${sy(p.custo)}'`
+       + ` r='${raio}' fill='#1f77b4'><title>k=${p.k} · ${Math.round(p.custo).toLocaleString("en-US")}</title></circle>`;});
+
+  if(deles.length){
+    const pr=deles.slice().sort((a,b)=>a.k-b.k);
+    corpo+=`<polyline points='${pr.map(p=>`${sx(p.k)},${sy(p.custo)}`).join(" ")}' fill='none'`
+         + ` stroke='#d62728' stroke-opacity='0.5' stroke-width='1.2' stroke-dasharray='5 3'/>`;
+    pr.forEach(p=>{ const provado=p.provado==="otimo";
+      corpo+=`<circle cx='${sx(p.k)}' cy='${sy(p.custo)}' r='${raio}' fill='none'`
+           + ` stroke='#d62728' stroke-width='${provado?1.8:1.1}'`
+           + `${provado?"":" stroke-dasharray='2 2'"}>`
+           + `<title>exact method · k=${p.k} · ${Math.round(p.custo).toLocaleString("en-US")}`
+           + `${provado?" (optimal)":" (best found)"} · target band up to `
+           + `${Math.round(p.custo*(1+MARGEM_ACERTO)).toLocaleString("en-US")}</title></circle>`;});
+  }
+  svg.innerHTML=s+corpo;
+  return true;
+}
+desenharPareto("pareto", false, 0, 0);
+
+if(!desenharPareto("paretoInicio", true, 0, CORTE_CAUDA)){
+  document.getElementById("inicio").style.display="none";
+}
+if(!desenharPareto("paretoLog", true, CORTE_CAUDA, 0)){
+  document.getElementById("cauda").style.display="none";
+}
+document.getElementById("pareto").querySelectorAll("circle.pt")
+  .forEach(c=>c.addEventListener("click",()=>selecionar(+c.dataset.i)));
+
+document.getElementById("legenda").innerHTML = ref.length
+  ? "<span style='color:#1f77b4'>&#9679;</span> this experiment"
+    + ANTERIORES.map(a=>` &nbsp;·&nbsp; <span style='color:${a.cor}'>&#9679;</span> ${a.rotulo}`).join("")
+    + " &nbsp;·&nbsp; <span style='color:#d62728'>&#9675;</span> exact method "
+    + "(thick ring = optimal, dashed = best solution found)"
+    + "<br><span style='color:#d62728;opacity:.35'>&#9608;</span> target band: up to 5% above "
+    + "the exact method at the same k; a point inside the band counts as a hit"
+  : "";
+
+const CV = DADOS.convergencia;
+if(CV && CV.pontos && CV.pontos.length > 1){
+  document.getElementById("cardConv").style.display="";
+
+  function desenhar(svgId, pontos, gInicio, gFim, enquadrar){
+    const sv=document.getElementById(svgId), W=600, H=240, m={l:66,r:14,t:12,b:40};
+    if(!pontos.length){ sv.innerHTML=""; return; }
+    const hs=pontos.map(p=>p.hv);
+    let lo=0, hi=Math.max(...hs);
+    if(enquadrar){
+      lo=Math.min(...hs);
+      const folga=(hi-lo)*0.08 || Math.abs(hi)*0.02 || 1;
+      lo-=folga; hi+=folga;
+    }
+    const sx=g=>m.l+((g-gInicio)/((gFim-gInicio)||1))*(W-m.l-m.r);
+    const sy=h=>H-m.b-((h-lo)/((hi-lo)||1))*(H-m.t-m.b);
+    let s="";
+    for(let i=0;i<=4;i++){
+      const y=m.t+i*(H-m.t-m.b)/4, v=hi-(hi-lo)*i/4;
+      s+=`<line x1='${m.l}' y1='${y}' x2='${W-m.r}' y2='${y}' stroke='#f2f2f2'/>`
+       + `<text x='${m.l-8}' y='${y+4}' text-anchor='end' font-size='10' fill='#666'>`
+       + `${v.toFixed(enquadrar?4:3)}</text>`;
+    }
+    for(let i=0;i<=4;i++){
+      const g=Math.round(gInicio+(gFim-gInicio)*i/4);
+      s+=`<text x='${sx(g)}' y='${H-m.b+16}' text-anchor='middle' font-size='10' fill='#555'>${g.toLocaleString("en-US")}</text>`;
+    }
+    s+=`<line x1='${m.l}' y1='${H-m.b}' x2='${W-m.r}' y2='${H-m.b}' stroke='#333'/>`
+     + `<line x1='${m.l}' y1='${m.t}' x2='${m.l}' y2='${H-m.b}' stroke='#333'/>`
+     + `<text x='${(W+m.l)/2}' y='${H-6}' text-anchor='middle' font-size='11'>generation</text>`
+     + `<text x='14' y='${H/2}' text-anchor='middle' font-size='11' transform='rotate(-90 14 ${H/2})'>hypervolume</text>`;
+
+    let d=`M ${sx(pontos[0].geracao)} ${sy(pontos[0].hv)}`;
+    pontos.slice(1).forEach(p=>{ d+=` H ${sx(p.geracao)} V ${sy(p.hv)}`; });
+    d+=` H ${sx(gFim)}`;
+    s+=`<path d='${d}' fill='none' stroke='#1f77b4' stroke-width='1.6'/>`;
+
+    if(pontos.length<=120){
+      pontos.forEach(p=>{
+        s+=`<circle cx='${sx(p.geracao)}' cy='${sy(p.hv)}' r='2.2' fill='#1f77b4'>`
+         + `<title>generation ${p.geracao} · ${p.tempo_seg.toFixed(1)} s · HV ${p.hv.toFixed(5)}`
+         + ` · ${p.cardinalidades} cardinalities</title></circle>`;});
+    }
+    const marca=(g,cor,texto)=>{
+      if(g==null || g<gInicio || g>gFim) return "";
+      return `<line x1='${sx(g)}' y1='${m.t}' x2='${sx(g)}' y2='${H-m.b}' stroke='${cor}'`
+       + ` stroke-width='1.2' stroke-dasharray='4 3'/>`
+       + `<text x='${sx(g)+4}' y='${m.t+11}' font-size='10' fill='${cor}'>${texto}</text>`;
+    };
+    s+=marca(CV.cortaria_em, "#c1440e", "stagnation would stop here");
+    s+=marca(CV.geracao_estabilizou, "#2a7f45", "stabilised");
+    sv.innerHTML=s;
+  }
+
+  const gMax=Math.max(CV.geracao_final||0, ...CV.pontos.map(p=>p.geracao));
+
+  const corte=Math.min(gMax, Math.max(20, Math.round((CV.zoom_ate||gMax)*1.3)));
+  desenhar("convergencia", CV.pontos, 0, gMax, false);
+  desenhar("convZoom", CV.pontos.filter(p=>p.geracao<=corte), 0, corte, true);
+  document.getElementById("tituloZoom").textContent =
+    `Detail: where the improvements concentrate, up to generation ${corte.toLocaleString("en-US")}`;
+
+  const card=(rot,val,obs)=>`<div>${rot}<b>${val}</b>${obs?`<small>${obs}</small>`:""}</div>`;
+  const nd=x=>x==null?"—":x.toLocaleString("en-US");
+  const pct=(g,f)=>g==null?"—":`gen. ${nd(g)}`;
+  document.getElementById("convInd").innerHTML =
+      card("Final hypervolume", CV.hv_final.toFixed(4), CV.igd_mais!=null?`IGD+ ${CV.igd_mais.toFixed(4)}`:"")
+    + card("90% of the HV at", pct(CV.ger_90), `50% at ${pct(CV.ger_50)} · 99% at ${pct(CV.ger_99)}`)
+    + card("Stabilised at", CV.geracao_estabilizou!=null?`generation ${nd(CV.geracao_estabilizou)}`:"did not stabilise",
+           CV.geracao_estabilizou!=null?"nothing improved afterwards":"still rising when the budget ended")
+    + card("Longest plateau overcome", `${nd(CV.maior_plato)} gen.`, "without improvement, and the search left it")
+    + card("Improvement steps", `${nd(CV.pontos.length)} of ${nd(CV.geracao_final)} gen.`, "");
+  document.getElementById("convLegenda").innerHTML =
+      "Each step is a generation in which the front improved; the flat stretch is what the "
+    + "stagnation criterion counts. The upper chart covers the whole budget, with the axis "
+    + "starting at zero. <b>In the detail chart the vertical axis does NOT start at zero</b>: it "
+    + "frames the data, because the hypervolume jumps close to its final value in the first "
+    + "generations and an axis from 0 would flatten the curve against the top. A truncated axis "
+    + "exaggerates differences; to judge magnitude, use the upper chart. "
+    + "<b>The hypervolume only has meaning together with the scale that produced it</b>: "
+    + `here, cost ∈ [${CV.regua.custo_ideal.toLocaleString("en-US")}, `
+    + `${CV.regua.custo_nadir.toLocaleString("en-US")}] and k ∈ [${CV.regua.k_ideal}, ${CV.regua.k_nadir}], `
+    + `reference point ${(1+CV.margem).toFixed(2)}. It is not comparable with the HV of another experiment.`;
+}
+
+(function(){
+  const mapa = document.getElementById("mapa");
+  if(!mapa) return;
+  const svg = mapa.querySelector("svg");
+  if(!svg) return;
+  const arestas = [...svg.querySelectorAll('[id^="ar-"]')];
+  const instalacoes = [...svg.querySelectorAll('[id^="no-instalacao-"]')];
+  if(!arestas.length || !instalacoes.length) return;
+  let ativa = null;
+
+  function aplicar(){
+    arestas.forEach(a=>{
+      const minha = ativa===null || a.id === "ar-"+ativa;
+      a.style.opacity = minha ? "1" : "0.06";
+    });
+    instalacoes.forEach(n=>{
+      const minha = ativa===null || n.id === "no-instalacao-"+ativa;
+      n.style.opacity = minha ? "1" : "0.25";
+    });
+  }
+  instalacoes.forEach(n=>{
+    n.style.cursor="pointer";
+    n.addEventListener("click", ev=>{
+      ev.stopPropagation();
+      const id = n.id.replace("no-instalacao-","");
+      ativa = (ativa === id) ? null : id;
+      aplicar();
+    });
+  });
+  svg.addEventListener("click", ()=>{ ativa=null; aplicar(); });
+})();
+
+let ultimoIndice = null;
+const GEO = DADOS.geo || {};
+let desenharMapaVivo = null;
+if(GEO.instalacoes && Object.keys(GEO.instalacoes).length){
+  document.getElementById("mapaVivoBox").style.display="";
+  const sv=document.getElementById("mapaVivo"), W=700, H=700, pad=10;
+  const coordLoja = {};
+  (DADOS.lojas||[]).forEach(l=>{ if(l.coord) coordLoja[l.codigo]=l.coord; });
+  const tipoLoja = {};
+  (DADOS.lojas||[]).forEach(l=>{ tipoLoja[l.codigo]=l.tipo; });
+
+  const todas=[...Object.values(GEO.instalacoes), ...Object.values(coordLoja)];
+  Object.values(GEO.ufs||{}).forEach(aneis=>aneis.forEach(anel=>
+    anel.forEach(c=>todas.push([c[1], c[0]]))));
+  const lats=todas.map(c=>c[0]), lons=todas.map(c=>c[1]);
+  const la0=Math.min(...lats), la1=Math.max(...lats);
+  const lo0=Math.min(...lons), lo1=Math.max(...lons);
+
+  const kx=Math.cos((la0+la1)/2*Math.PI/180);
+  const escala=Math.min((W-2*pad)/Math.max(1e-9,(lo1-lo0)*kx), (H-2*pad)/Math.max(1e-9,la1-la0));
+  const cx=(W-(lo1-lo0)*kx*escala)/2, cy=(H-(la1-la0)*escala)/2;
+  const px=lon=>cx+(lon-lo0)*kx*escala;
+  const py=lat=>H-cy-(lat-la0)*escala;
+
+  const fundo=Object.values(GEO.ufs||{}).map(aneis=>aneis.map(anel=>
+    `<path d='M ${anel.map(c=>`${px(c[0]).toFixed(1)} ${py(c[1]).toFixed(1)}`).join(" L ")} Z'`
+    + ` fill='#f4f4f4' stroke='#bbb' stroke-width='0.6'/>`).join("")).join("");
+
+  let realce = null;
+  desenharMapaVivo = function(indice){
+    const ponto=(DADOS.pontos||[])[indice];
+    if(!ponto) return;
+    const arestas=[], nos={};
+    (ponto.alocacoes||[]).forEach(a=>{
+      if(a.fluxo<=0) return;
+      const c=coordLoja[a.loja], inst=GEO.instalacoes[String(a.instalacao)];
+      if(!c || !inst) return;
+      const papel=tipoLoja[a.loja]==="locadora"?"locadora":"revenda";
+
+      nos[`${papel}|${c[0]},${c[1]}`]={coord:c, papel:papel, inst:a.instalacao};
+      nos[`instalacao|${a.instalacao}`]={coord:inst, papel:"instalacao", inst:a.instalacao};
+      arestas.push({de:papel==="locadora"?c:inst, para:papel==="locadora"?inst:c,
+                    cor:papel==="locadora"?"#1f77b4":"#d62728", inst:a.instalacao});
+    });
+    const foco=i=>realce===null || String(realce)===String(i);
+    let s=fundo;
+    arestas.forEach(a=>{
+      s+=`<line x1='${px(a.de[1]).toFixed(1)}' y1='${py(a.de[0]).toFixed(1)}'`
+       + ` x2='${px(a.para[1]).toFixed(1)}' y2='${py(a.para[0]).toFixed(1)}'`
+       + ` stroke='${a.cor}' stroke-width='0.7' opacity='${foco(a.inst)?0.95:0.05}'/>`;
+    });
+
+    const cor={locadora:"#2ca02c", instalacao:"#ff7f0e", revenda:"#9467bd"};
+
+    const raio={instalacao:8, locadora:5, revenda:3};
+    ["locadora","revenda","instalacao"].forEach(papel=>{
+      Object.entries(nos).filter(([,n])=>n.papel===papel).forEach(([chave,n])=>{
+        const clicavel = papel==="instalacao";
+        s+=`<circle cx='${px(n.coord[1]).toFixed(1)}' cy='${py(n.coord[0]).toFixed(1)}'`
+         + ` r='${raio[papel]}' fill='${cor[papel]}' stroke='white' stroke-width='0.6'`
+         + ` opacity='${foco(n.inst)?1:0.25}'`
+         + (clicavel?` class='instViva' data-inst='${n.inst}' style='cursor:pointer'`:"")
+         + `><title>${chave.split("|")[1]}</title></circle>`;
+      });
+    });
+    sv.innerHTML=s;
+    sv.querySelectorAll("circle.instViva").forEach(c=>c.addEventListener("click", ev=>{
+      ev.stopPropagation();
+      const i=c.dataset.inst;
+      realce = (String(realce)===String(i)) ? null : i;
+      desenharMapaVivo(indice);
+    }));
+    document.getElementById("mapaVivoTitulo").textContent =
+      `k=${ponto.k}, cost ${Math.round(ponto.custo).toLocaleString("en-US")}`;
+  };
+  sv.addEventListener("click", ()=>{ realce=null; if(ultimoIndice!==null) desenharMapaVivo(ultimoIndice); });
+}
+
+function tabelaKpis(kpis){
+  const dic=DADOS.kpis_dic||[], ocultos=new Set(DADOS.kpis_ocultos||[]);
+  const conhecidas=new Set(dic.map(d=>d.chave));
+  let h="<thead><tr><th>id</th><th>indicator</th><th>value</th></tr></thead><tbody>";
+  dic.forEach(d=>{
+    if(!(d.chave in kpis)) return;
+    const [nome, ...resto]=d.rotulo.split(":");
+    const explica=resto.join(":").trim();
+    h+=`<tr><td class='kid'>${d.id}</td>`
+     + `<td class='kind'><b>${nome}</b>${explica?": <span class='ajuda'>"+explica+"</span>":""}</td>`
+     + `<td class='kval'>${fmt(kpis[d.chave])}</td></tr>`;
+  });
+
+  Object.entries(kpis).forEach(([k,v])=>{
+    if(conhecidas.has(k)||ocultos.has(k)) return;
+    h+=`<tr><td class='kid'>—</td><td>${k}</td><td class='kval'>${fmt(v)}</td></tr>`;
+  });
+  return h+"</tbody>";
+}
+
+function rotInst(id){ const n=DADOS.nomes[id]; return "F"+id+(n?"<br><small>"+n+"</small>":""); }
+function secao(p, inst, lojas, cor, titulo, fluxo){
+  let colTot=inst.map(()=>0), capTot=0, corpo="";
+  lojas.forEach(l=>{
+    const cels=inst.map((c,ix)=>{ const v=fluxo[l.codigo+"|"+c]||0; colTot[ix]+=v; return v; });
+    const rt=cels.reduce((a,b)=>a+b,0); capTot+=(l.cap||0);
+    if(rt===0 && !l.cap) return;
+    const dif = rt!==l.cap ? ` <span style='color:#b00'>(&ne;${l.cap})</span>` : "";
+    corpo+=`<tr><td>${l.codigo} <small>${l.cidade||""}/${l.uf||""}</small></td>`
+      + cels.map(v=>`<td style='color:${cor}'>${v||""}</td>`).join("")
+      + `<td><b>${rt}</b>${dif}</td></tr>`;
+  });
+  const cab=`<tr class='sec'><td colspan='${inst.length+2}' style='color:${cor}'><b>${titulo}</b></td></tr>`;
+  const tot=`<tr class='tot'><td>total</td>`+colTot.map(v=>`<td><b>${v}</b></td>`).join("")+`<td><b>${capTot}</b></td></tr>`;
+  return {html:cab+corpo+tot, colTot, capTot};
+}
+function tabelaAloc(p){
+  const inst=[...new Set(p.alocacoes.map(a=>a.instalacao))].sort((a,b)=>a-b);
+  if(!inst.length) return "<span class='dica'>no flow</span>";
+  const fluxo={}; p.alocacoes.forEach(a=>{ fluxo[a.loja+"|"+a.instalacao]=(fluxo[a.loja+"|"+a.instalacao]||0)+a.fluxo; });
+  const loc=secao(p,inst,DADOS.lojas.filter(l=>l.tipo==="locadora"),"#1f77b4","Rental stores (supply) → facility",fluxo);
+  const rev=secao(p,inst,DADOS.lojas.filter(l=>l.tipo==="revenda"),"#d62728","Facility → resale stores (demand)",fluxo);
+  const dif=loc.capTot-rev.capTot;
+  const cons=inst.every((_,i)=>loc.colTot[i]===rev.colTot[i])?"✓":"✗";
+  let h="<table class='aloc'><thead><tr><th>store × facility</th>"+inst.map(c=>`<th>${rotInst(c)}</th>`).join("")+"<th>total</th></tr></thead>";
+  h+="<tbody>"+loc.html+rev.html+"</tbody>";
+  h+=`<tfoot><tr><td colspan='${inst.length+2}'>supply ${loc.capTot} − demand ${rev.capTot} = <b style='color:${dif===0?'#2a7':'#b00'}'>${dif}</b> &nbsp;·&nbsp; inflow = outflow at every facility: <b>${cons}</b></td></tr></tfoot>`;
+  return h+"</table>";
+}
+
+function infoNo(id){
+  const tipo = id[0]==="F"?"inst":(id[0]==="L"?"locadora":"revenda");
+  if(tipo==="inst"){ const raw=(DADOS.nomes[id.slice(1)]||"?/?"); return {id,label:id,cidade:raw.split("/")[0],uf:raw.split("/")[1]||"?"}; }
+  const l=DADOS.lojas.find(x=>x.tipo===tipo && x.i===+id.slice(1));
+  return {id,label:l?l.codigo:id,cidade:l?l.cidade:"",uf:l?l.uf:"?"};
+}
+function coluna(ns, x){
+  ns.sort((a,b)=> a.uf<b.uf?-1:a.uf>b.uf?1:(a.label<b.label?-1:1));
+  let y=52, ufAnt=null; const grupos=[];
+  ns.forEach(n=>{ if(ufAnt!==null && n.uf!==ufAnt) y+=18; if(n.uf!==ufAnt) grupos.push({x,y:y-10,uf:n.uf}); n.x=x; n.y=y; y+=32; ufAnt=n.uf; });
+  return {nos:ns, fim:y, grupos};
+}
+function selecionar(i){
+  const p=pts[i];
+  ultimoIndice=i;
+  document.getElementById("tituloPonto").textContent=`Point k=${p.k}  ·  cost ${fmt(p.custo)}`;
+  document.getElementById("kpis").innerHTML=tabelaKpis(p.kpis);
+  document.getElementById("alocacao").innerHTML=tabelaAloc(p);
+
+  if(desenharMapaVivo) desenharMapaVivo(i);
+  document.getElementById("pareto").querySelectorAll("circle.pt")
+    .forEach(c=>c.setAttribute("fill", +c.dataset.i===i?"#d62728":"#1f77b4"));
+}
+if(pts.length) selecionar(0);
+</script></body></html>

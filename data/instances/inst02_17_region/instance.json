@@ -1,0 +1,186 @@
+{
+ "id": 2,
+ "name": "inst02_17_region",
+ "stores": 17,
+ "scope": "region",
+ "state": null,
+ "distance": "road distance computed with OSRM on OpenStreetMap data",
+ "distance_unit": "km",
+ "no_road_value": 99999,
+ "total_supply": 420,
+ "total_demand": 420,
+ "rental_stores": [
+  {
+   "id": "L001",
+   "municipality": 12202,
+   "supply": 50
+  },
+  {
+   "id": "L002",
+   "municipality": 12202,
+   "supply": 10
+  },
+  {
+   "id": "L003",
+   "municipality": 12202,
+   "supply": 40
+  },
+  {
+   "id": "L004",
+   "municipality": 12222,
+   "supply": 40
+  },
+  {
+   "id": "L005",
+   "municipality": 12591,
+   "supply": 200
+  },
+  {
+   "id": "L006",
+   "municipality": 12619,
+   "supply": 20
+  },
+  {
+   "id": "L007",
+   "municipality": 13145,
+   "supply": 10
+  },
+  {
+   "id": "L008",
+   "municipality": 13596,
+   "supply": 10
+  },
+  {
+   "id": "L009",
+   "municipality": 13650,
+   "supply": 10
+  },
+  {
+   "id": "L010",
+   "municipality": 12746,
+   "supply": 10
+  },
+  {
+   "id": "L011",
+   "municipality": 13419,
+   "supply": 10
+  },
+  {
+   "id": "L012",
+   "municipality": 13760,
+   "supply": 10
+  }
+ ],
+ "resale_stores": [
+  {
+   "id": "R001",
+   "municipality": 12202,
+   "demand": 200
+  },
+  {
+   "id": "R002",
+   "municipality": 12746,
+   "demand": 80
+  },
+  {
+   "id": "R003",
+   "municipality": 12222,
+   "demand": 60
+  },
+  {
+   "id": "R004",
+   "municipality": 12619,
+   "demand": 30
+  },
+  {
+   "id": "R005",
+   "municipality": 13065,
+   "demand": 50
+  }
+ ],
+ "candidates": [
+  11995,
+  12074,
+  12100,
+  12168,
+  12187,
+  12195,
+  12202,
+  12222,
+  12247,
+  12261,
+  12290,
+  12330,
+  12336,
+  12403,
+  12462,
+  12512,
+  12591,
+  12619,
+  12651,
+  12732,
+  12746,
+  12765,
+  12796,
+  12870,
+  12882,
+  13017,
+  13027,
+  13028,
+  13058,
+  13065,
+  13071,
+  13087,
+  13141,
+  13145,
+  13166,
+  13205,
+  13268,
+  13290,
+  13294,
+  13328,
+  13408,
+  13419,
+  13434,
+  13436,
+  13450,
+  13462,
+  13498,
+  13594,
+  13596,
+  13632,
+  13650,
+  13689,
+  13760,
+  13770,
+  13793,
+  13818,
+  13898,
+  13902,
+  13933,
+  13936,
+  13937,
+  13940,
+  13947,
+  13960,
+  13984,
+  14008,
+  14022,
+  14032,
+  14094,
+  14120,
+  14154,
+  14160,
+  14217,
+  14225,
+  14231,
+  14237,
+  14246,
+  14282,
+  14285,
+  14354,
+  14379,
+  14462,
+  14498
+ ]
+}

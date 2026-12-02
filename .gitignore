@@ -1,0 +1,11 @@
+# Editors and operating system
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
